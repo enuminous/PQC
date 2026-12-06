@@ -1,0 +1,1708 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Monolithic LLC EFMW post-quantum assurance laboratory. Interactive synthetic experiments for dependency revocation, quorum, provenance and attestations.">
+<title>EFMW / PQC — Assurance Laboratory</title>
+<style>
+:root{color-scheme:dark;--bg:#0a1420;--panel:#101e2d;--panel2:#142637;--line:#263b50;--ink:#e9f2fa;--muted:#a8bbce;--accent:#79dfcc;--blue:#7faee4;--bad:#f29b91;--warn:#e7ba6a}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}button,input,select{font:inherit}button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--blue);outline-offset:3px}header{border-bottom:1px solid var(--line);background:#0d1a28}nav{max-width:1440px;margin:auto;padding:16px 26px;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}.brand{font-weight:750;letter-spacing:.18em;font-size:14px;color:var(--ink)}.navlinks{display:flex;gap:20px;flex-wrap:wrap;font-size:13px}main{max-width:1440px;margin:auto;padding:36px 26px 60px}.hero{display:grid;grid-template-columns:1fr minmax(240px,340px);gap:26px;align-items:end;padding-bottom:26px;border-bottom:1px solid var(--line);margin-bottom:24px}.eyebrow{font-size:11px;text-transform:uppercase;letter-spacing:.13em;font-weight:700;color:var(--muted)}.hero h1{font-size:clamp(32px,5vw,57px);line-height:1.02;letter-spacing:-.045em;margin:12px 0 15px;font-weight:680}.hero p{max-width:770px;margin:0;color:var(--muted);font-size:16px}.scope{border-left:3px solid var(--warn);padding:12px 16px;color:var(--muted);background:#13202e;font-size:13px}.scope strong{display:block;color:var(--warn);margin-bottom:4px}.layout{display:grid;grid-template-columns:320px minmax(0,1fr);gap:22px;align-items:start}.panel{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:20px;min-width:0;margin-bottom:20px}.panel h2{font-size:19px;line-height:1.3;margin:0 0 12px;letter-spacing:-.02em}.panel h3{font-size:15px;margin:24px 0 9px}.panel p,.muted{color:var(--muted);font-size:13px}.sectionhead{display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap;margin-bottom:12px}.sectionhead h2{margin:0}.field{margin:15px 0}.field label{display:block;font-weight:600;font-size:13px;margin-bottom:5px}.field small{display:block;color:var(--muted);font-size:12px;margin-top:4px}select,input[type=number]{width:100%;padding:9px 10px;background:#0a1623;color:var(--ink);border:1px solid #385068;border-radius:7px}input[type=range]{width:100%;accent-color:var(--accent)}.controls{display:flex;flex-wrap:wrap;gap:8px;align-items:center}button{border:1px solid #3e5870;background:#172a3c;color:var(--ink);padding:9px 13px;border-radius:7px;cursor:pointer;font-weight:600;font-size:13px}button:hover:not(:disabled){border-color:var(--accent)}button.primary{background:var(--accent);color:#0a2025;border-color:var(--accent)}button:disabled{opacity:.44;cursor:not-allowed}progress{width:100%;height:7px;accent-color:var(--accent);margin:14px 0 2px}.status{font-size:13px;color:var(--muted);overflow-wrap:anywhere}.good{color:var(--accent)}.bad{color:var(--bad)}.warn{color:var(--warn)}.metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:14px 0 20px}.metric{background:#0d1927;border:1px solid var(--line);padding:13px;border-radius:8px;min-width:0}.metric strong{display:block;font-size:clamp(20px,2.7vw,30px);letter-spacing:-.045em;line-height:1.2;margin:7px 0;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}.metric small{font-size:11px;color:var(--muted);display:block}.barline{margin:13px 0}.barhead{display:flex;justify-content:space-between;gap:12px;font-size:13px}.barhead strong{font-variant-numeric:tabular-nums}.bartrack{height:11px;border-radius:4px;background:#26374a;overflow:hidden;margin-top:5px}.fill{height:100%;background:#7c9bbd;border-radius:4px}.fill.candidate{background:var(--accent)}.tablewrap{overflow:auto;margin-top:10px}table{width:100%;border-collapse:collapse;text-align:left;font-size:12px;white-space:normal}th,td{padding:10px 9px;border-bottom:1px solid var(--line);vertical-align:top}th{color:var(--muted);font-weight:650;background:#142335}td{font-variant-numeric:tabular-nums}td:first-child{font-weight:600;min-width:100px}.pill{display:inline-block;font-weight:700;font-size:11px;letter-spacing:.035em;padding:3px 6px;border:1px solid currentColor;border-radius:4px;white-space:nowrap}.pill.good{color:var(--accent)}.pill.bad{color:var(--bad)}.pill.warn{color:var(--warn)}.callout{border-left:2px solid var(--blue);padding:9px 12px;background:#152638;color:var(--muted);font-size:13px;margin-top:16px}.inspector-controls{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;align-items:end}.inspector-controls .field{margin:0 0 10px}.graphframe{background:#0a1623;border:1px solid var(--line);border-radius:8px;margin-top:12px;padding:8px;overflow:auto}.graphframe svg{width:100%;min-width:440px;display:block}.testrow{display:flex;align-items:center;gap:8px;padding:6px 0;border-bottom:1px solid var(--line);font-size:12px}.testrow .pill{min-width:46px;text-align:center;color:var(--accent)}.testrow .pill:has(+span){flex-shrink:0}.archive{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.archive article{background:#0d1927;border:1px solid var(--line);padding:15px;border-radius:8px}.archive article h3{margin:4px 0 8px}.archive article p{margin:6px 0;font-size:13px}details summary{cursor:pointer;font-weight:600}code{font-family:ui-monospace,monospace;color:var(--accent);overflow-wrap:anywhere}footer{border-top:1px solid var(--line);padding:20px 0;margin-top:20px;color:var(--muted);font-size:12px}@media(max-width:1000px){.layout{grid-template-columns:260px minmax(0,1fr)}.metrics{grid-template-columns:repeat(2,minmax(0,1fr))}.hero{grid-template-columns:1fr}}@media(max-width:720px){main{padding:22px 14px 40px}nav{padding:12px 14px}.layout{display:block}.panel{padding:15px}.metrics,.archive{grid-template-columns:repeat(2,minmax(0,1fr))}.inspector-controls{grid-template-columns:repeat(2,minmax(0,1fr))}.archive article:last-child{grid-column:1/-1}.hero h1{font-size:40px}}@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<header><nav><a class="brand" href="https://github.com/enuminous/PQC">MONOLITHIC / EFMW</a><div class="navlinks"><a href="#experiment">Experiment</a><a href="#inspector">Evidence inspector</a><a href="#archive">Frozen research</a><a href="https://github.com/enuminous/PQC">Repository</a></div></nav></header>
+<main>
+<section class="hero"><div><div class="eyebrow">EFMW-PQ Research Program · Lab 1.0</div><h1>Post-quantum assurance laboratory</h1><p>Explore the boundary between verified evidence and authorized action. Compare recursive revocation, corroborated manifests, transitive provenance, and independently anchored attestations under synthetic disturbances.</p></div><div class="scope"><strong>Research sandbox — not a security certification</strong>All test inputs are generated locally. No live cryptography, signatures, network attacks, or production security are evaluated. Ground truth and the true-lineage oracle are simulation diagnostics only.</div></section>
+<div class="layout" id="experiment"><aside>
+<section class="panel"><h2>Experiment configuration</h2><div class="field"><label for="model">Model</label><select id="model"></select><small id="modelnote"></small></div><div class="field"><label for="scenario">Fault scenario</label><select id="scenario"></select></div><div class="field"><label for="seed">Deterministic seed</label><input id="seed" type="number" min="0" max="4294967295" step="1" value="20261206"></div><div class="field"><label for="cases">Synthetic systems</label><input id="cases" type="number" min="1" max="20000" step="1" value="1200"><small>Four checkpoints per system; all arms receive the same observations.</small></div><div class="field"><label for="rate">Invalid operation probability <span id="rateout">65%</span></label><input id="rate" type="range" min="0" max="100" value="65"><small>During non-clean disturbance checkpoints.</small></div><div class="controls"><button class="primary" id="run">Run batch</button><button id="stop" disabled>Stop</button><button id="reset">Reset</button></div><progress id="progress" max="100" value="0" aria-label="Experiment progress"></progress><div id="runstatus" class="status" aria-live="polite">Ready.</div></section>
+<section class="panel"><h2>Verification checks</h2><p id="testsummary"></p><button id="selftest">Run kernel checks</button><div id="testresults"></div><p>These are software checks, not universal machine-checked mathematical proofs.</p></section>
+</aside><div>
+<section class="panel"><div class="sectionhead"><h2>Comparative results</h2><div class="controls"><button id="exportjson" disabled>Export JSON</button><button id="exportcsv" disabled>Export CSV</button></div></div><div id="metrics" class="metrics" aria-live="polite"></div><h3>False authorization rate</h3><div class="muted">Among truly ineligible decisions; lower is better. Teal = candidate. Undefined denominators are shown as —.</div><div id="bars"></div><div id="summarytable" class="tablewrap"></div><div id="disposition" class="callout">Run a batch to compare policies.</div><h3>Per-scenario breakdown</h3><div id="stratatable" class="tablewrap"></div><button id="counterexample" disabled style="margin-top:12px">Inspect first unsafe candidate authorization</button></section>
+<section class="panel" id="inspector"><div class="sectionhead"><h2>Evidence inspector</h2><button id="exportsample">Export case JSON</button></div><div class="inspector-controls"><div class="field"><label for="caseindex">Case index</label><input id="caseindex" type="number" min="1" step="1" value="3"></div><div class="field"><label for="checkpoint">Checkpoint</label><select id="checkpoint"><option value="0">0 · Initial</option><option value="1" selected>1 · Disturbance</option><option value="2">2 · Continuing</option><option value="3">3 · Recovery</option></select></div><div class="field"><label for="truth">Disturbance truth</label><select id="truth"><option value="seeded">Seeded</option><option value="invalid">Force invalid</option><option value="valid">Force valid</option></select></div><div class="field"><label for="graphmode">Graph view</label><select id="graphmode"><option value="declared">Declared evidence</option><option value="actual">True graph (oracle)</option></select></div></div><button id="inspect">Inspect selected case</button><p id="inspecterror" class="bad" aria-live="polite"></p><div class="eyebrow" id="caseheading"></div><div id="oracle" class="metrics"></div><div id="graph" class="graphframe"></div><p id="graphcaption"></p><div class="tablewrap" id="records"></div><h3>Authorization dispositions</h3><div class="tablewrap" id="decisions"></div><p>HOLD preserves unresolved evidence without authorizing an operation. DENY and HOLD both count as false rejection when the oracle says the operation is eligible.</p></section>
+</div></div>
+<section class="panel" id="archive"><h2>Frozen research and independent replay</h2><p>The browser experiments above are simplified, separately labeled interactive models; their counts are not the frozen publication counts. Original artifacts remain unmodified in the repository.</p><div class="archive"><article><div class="eyebrow">PQC-001</div><h3>Recursive revocation</h3><p>200,000 arm decisions. False authorization: 46.43% basic graph → 24.77% evidence-aware. Equivalent control matched.</p><a href="experiments/EFMW-PQC-001/REPORT.md">Original report</a> · <a href="experiments/EFMW-PQC-001/run.py">Python source</a></article><article><div class="eyebrow">PQC-002</div><h3>Incomplete observability</h3><p>250,000 arm decisions. False authorization: 55.47% current single-source → 22.31% quorum. Equivalent control matched.</p><a href="experiments/EFMW-PQC-002/REPORT.md">Original report</a> · <a href="experiments/EFMW-PQC-002/run.py">Python source</a></article><article><div class="eyebrow">PQC-003</div><h3>Recursive provenance</h3><p>240,000 arm decisions. False authorization: 54.59% ordinary vote → 27.33% recursive provenance. Equivalent control matched.</p><a href="experiments/EFMW-PQC-003/REPORT.md">Original report</a> · <a href="experiments/EFMW-PQC-003/run.cjs">JavaScript source</a></article></div><h3>Exact PQC-003 browser replay</h3><p>Runs the original frozen JavaScript algorithm against the embedded frozen JSON record in a local web worker. The historical one-hop arm counted reporter IDs rather than actual immediate links; its historical results are preserved. The live lab uses true one-hop footprints. The original replay is deliberately separate.</p><button id="replay">Replay frozen PQC-003</button> <span id="replaystatus" class="status" aria-live="polite">Not run in this browser.</span><p>Offline replay alternative: <code>node experiments/EFMW-PQC-003/run.cjs</code>. PQC-001 and PQC-002 require the original Python runners; this HTML does not embed a Python interpreter.</p></section>
+<section class="panel"><h2>Research boundaries and method</h2><details open><summary>What is being tested?</summary><p>PQC-001 uses a fixed toy dependency graph and modeled revocation, stale evidence and omission. PQC-002 uses complete manifest agreement across three sources. PQC-003 uses five witnesses and requires three agreeing pairwise-disjoint transitive footprints. PQC-004 is a proposed sandbox, adding three simulated anchor attestations per witness, two of which must corroborate its declared footprint at the current epoch. No actual signature checks are implemented. The oracle knows the complete synthetic truth; it is not a deployable baseline.</p></details><details><summary>When is the conditional certificate sound?</summary><p>Under accurate current lineage, every false witness intersects a compromised domain, and at most two domains are compromised. Three pairwise-disjoint agreeing witnesses therefore cannot all be false. Concealed lineage, forged or correlated anchor records, and more than two compromised domains break that guarantee. A safe HOLD may reduce availability. A match with an equivalent conventional policy is a negative result for distinct EFMW decision quality.</p></details><details><summary>How to reproduce and export?</summary><p>Choose the model, seed, system count, scenario and invalid-operation rate. Balanced sweeps cycle through scenarios. The fixed PRNG and four checkpoints make runs deterministic. The JSON export includes configuration, per-arm counts, per-stratum counts and the first unsafe candidate authorization; CSV exports aggregate counts. Case exports include the synthetic graph and decisions. Forced inspector truth is local and does not modify the batch. Running the same settings should reproduce the same counts. The live model is not a preregistered confirmation.</p></details><p><a href="ROADMAP.md">Research roadmap</a> · <a href="https://github.com/enuminous/PQC/issues">Report an issue or submit independent review</a></p></section>
+<footer>Monolithic LLC · Matthew Chenoweth Wright · EFMW Research Program · Synthetic assurance lab. No cryptographic security guarantees. Runs locally; no data is sent from the application.</footer>
+</main>
+<script id="lab-kernel">window.PQCLabKernel=(function labKernel(){
+  "use strict";
+  const MOD={
+    "001":{name:"Revocation & migration",arms:["Static root policy","Basic graph revocation","Recursive evidence checks","Equivalent reverse graph"],candidate:2,control:3,presets:["clean","revocation","cascade","stale","detectable omission","silent omission","rollback","conflict"]},
+    "002":{name:"Incomplete observability",arms:["Primary / no epoch","Primary / current","Recursive quorum","Equivalent pair quorum","Unanimity"],candidate:2,control:3,presets:["clean","single omission","single false report","source outage","stale replay","conflict + outage","two omissions","common blindness","coverage gap","revocation"]},
+    "003":{name:"Common-mode provenance",arms:["Ordinary vote","Actual one-hop","Recursive disjointness","Equivalent conflict graph","True-lineage oracle"],candidate:2,control:3,presets:["clean","two independent faults","shared leaf","shared intermediate","two shared domains","benign sharing","stale + outage","missing lineage","forged lineage","hidden common","three independent faults","cyclic lineage"]},
+    "004":{name:"Anchored attestation (sandbox)",arms:["Ordinary vote","Declared lineage","Single anchor","Corroborated anchors","Equivalent anchored graph","True-lineage oracle"],candidate:3,control:4,presets:["clean","shared leaf","forged lineage","hidden common","anchor outage","stale anchor","one bad anchor","two bad anchors","benign sharing","three independent faults"]}
+  };
+  const ALLOW="ALLOW",HOLD="HOLD",DENY="DENY";
+  const choose=(a,n)=>{const out=[];function go(i,p){if(p.length===n){out.push(p.slice());return}for(let j=i;j<=a.length-(n-p.length);j++){p.push(a[j]);go(j+1,p);p.pop()}}go(0,[]);return out};
+  function rng(seed){let x=seed>>>0;return ()=>{x=(Math.imul(1664525,x)+1013904223)>>>0;return x/4294967296}}
+  function shuffle(a,r){for(let i=a.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+  function footprint(g,root){
+    const done=new Set(),active=new Set();
+    function visit(v){if(active.has(v)||!Object.hasOwn(g,v))return false;if(done.has(v))return true;active.add(v);for(const w of g[v])if(!visit(w))return false;active.delete(v);done.add(v);return true}
+    return visit(root)?[...done].sort():null
+  }
+  function iterativeFoot(g,root){
+    const colors=new Map(),stack=[[root,false]],done=[];
+    while(stack.length){const [v,end]=stack.pop();if(end){colors.set(v,2);done.push(v);continue}if(!Object.hasOwn(g,v)||colors.get(v)===1)return null;if(colors.get(v)===2)continue;colors.set(v,1);stack.push([v,true]);for(let i=g[v].length-1;i>=0;i--)stack.push([g[v][i],false])}
+    return done.sort()
+  }
+  const overlap=(a,b)=>a.some(x=>b.includes(x));
+  const key=x=>JSON.stringify(x);
+  function packing(items,k,control=false){
+    if(control){const edges=items.map((a,i)=>items.map((b,j)=>i!==j&&overlap(a.fp,b.fp)));const ids=items.map((_,i)=>i);for(const set of choose(ids,k)){if(set.every((i,p)=>set.slice(p+1).every(j=>!edges[i][j])))return set.map(i=>items[i].id)}return null}
+    function visit(i,p,seen){if(p.length===k)return p.map(x=>x.id);if(items.length-i<k-p.length)return null;for(let j=i;j<items.length;j++)if(!overlap(seen,items[j].fp)){const z=visit(j+1,[...p,items[j]],[...seen,...items[j].fp]);if(z)return z}return null}
+    return visit(0,[],[])
+  }
+  const decision=(status,why,certificate=[])=>({status,why,certificate});
+  function vote(items,k,control=false){
+    const yes=packing(items.filter(x=>x.claim===true),k,control),no=packing(items.filter(x=>x.claim===false),k,control);
+    if(yes&&no)return decision(HOLD,"Conflicting certificates");
+    if(yes)return decision(ALLOW,"Sufficient agreeing evidence",yes);
+    if(no)return decision(DENY,"Sufficient contrary evidence",no);
+    return decision(HOLD,"No sufficient independent certificate")
+  }
+  function make(config,scenario,r,index=0){
+    const mod=config.model,order=shuffle([0,1,2,3,4],r),invalid=scenario!=="clean"&&r()<config.invalidRate,lag=Math.floor(r()*3);
+    return {mod,scenario,order,invalid,lag,index,target:1+Math.floor(r()*5)}
+  }
+  function state001(c,t){
+    const g={operation:["gateway","signing"],gateway:["tls","inventory"],signing:["identity","policy"],tls:["kem"],inventory:[],identity:[],policy:[],kem:[]},observed=JSON.parse(JSON.stringify(g)),nodes=Object.keys(g),target=nodes[c.target],dist=t===1||t===2,truth=!(dist&&c.invalid);
+    const invalid=new Set(),stale=new Set(),mismatch=new Set();
+    if(dist){
+      if(c.scenario.includes("omission")){
+        for(const k of nodes)if(observed[k].includes(target)){observed[k]=observed[k].filter(x=>x!==target);if(c.scenario==="detectable omission")mismatch.add(k)}
+        if(c.invalid)invalid.add(target)
+      }else if(c.scenario==="stale"){if(c.invalid)stale.add(target)}
+      else if(c.scenario!=="clean"&&c.invalid){invalid.add(target);if(c.scenario==="cascade")invalid.add("kem")}
+    }
+    const visible=t===2||c.lag===0||!dist,deny=visible?[...invalid]:[],old=visible?[...stale]:[];
+    const reach=footprint(observed,"operation");
+    const local=(v)=>deny.includes(v)||old.includes(v)||mismatch.has(v);
+    const a=deny.includes("operation")?DENY:ALLOW,b=reach.some(v=>deny.includes(v))?DENY:ALLOW;
+    const cc=reach.some(local)?DENY:ALLOW;
+    const bad=new Set(nodes.filter(local)),todo=[...bad];
+    while(todo.length){const v=todo.pop();for(const p of nodes)if(observed[p].includes(v)&&!bad.has(p)){bad.add(p);todo.push(p)}}
+    const d=bad.has("operation")?DENY:ALLOW;
+    return {truth,graph:g,declared:observed,kind:"dependency",target,records:nodes.map(v=>({id:v,claim:!local(v),epoch:t,fp:observed[v],note:deny.includes(v)?"Revoked":old.includes(v)?"Stale evidence":mismatch.has(v)?"Inventory mismatch":"Observed current"})),bound:null,decisions:[decision(a,"Root-only policy"),decision(b,"Reachable explicit revocations"),decision(cc,"Reachable revocations, freshness and count mismatch"),decision(d,"Reverse-edge invalidation with equivalent predicates")]};
+  }
+  function state002(c,t){
+    const dist=t===1||t===2,truth=!(dist&&c.invalid),s=c.scenario;
+    // Complete manifest includes root edge list and dependency validity; simplified one-target model.
+    const exact={deps:["dependency"],valid:truth},hidden={deps:[],valid:true};
+    let rec=Array.from({length:3},(_,i)=>({id:"S"+(i+1),epoch:t,payload:{...exact},fp:["S"+(i+1)]}));
+    const ids=c.order.filter(i=>i<3),p=ids[0],q=ids[1],z=ids[2];
+    function omit(i){rec[i].payload={...hidden}}
+    if(dist){
+      if(s==="single omission")omit(0);
+      if(s==="single false report")rec[p].payload={deps:exact.deps,valid:!truth};
+      if(s==="source outage")rec[p]=null;
+      if(s==="stale replay"){rec[0].epoch=0;rec[0].payload={deps:exact.deps,valid:true};if(t===1){rec[q===0?z:q].epoch=0}}
+      if(s==="conflict + outage"){omit(p);rec[q]=null}
+      if(s==="two omissions"){omit(p);omit(q)}
+      if(s==="common blindness")rec.forEach((_,i)=>omit(i));
+      if(s==="coverage gap"){rec[p]=null;rec[q]=null}
+    }
+    const classify=(payload)=>!payload?HOLD:payload.valid?ALLOW:DENY;
+    const primary=rec[0],fresh=rec.filter(x=>x&&x.epoch===t);
+    const freq=new Map();for(const x of fresh){const k=key(x.payload);if(!freq.has(k))freq.set(k,[]);freq.get(k).push(x)}
+    const majority=[...freq.values()].find(x=>x.length>=2);
+    const pair=choose(fresh,2).find(([a,b])=>key(a.payload)===key(b.payload));
+    const unanimous=fresh.length===3&&freq.size===1?fresh:null;
+    const mk=(arr,why)=>decision(classify(arr&&arr[0].payload),why,arr?arr.map(x=>x.id):[]);
+    const truthCount=fresh.filter(x=>key(x.payload)===key(exact)).length;
+    return {truth,kind:"quorum",records:rec.map((x,i)=>x?{id:x.id,claim:x.payload.valid,epoch:x.epoch,fp:x.payload.deps,note:"Manifest "+key(x.payload)}:{id:"S"+(i+1),claim:null,epoch:null,fp:[],note:"Unavailable"}),bound:truthCount>=2,graph:{operation:["dependency"],dependency:[]},declared:{operation:rec[0]?.payload.deps||[],dependency:[]},decisions:[mk(primary?[primary]:null,"Primary source; ignores epoch"),mk(primary&&primary.epoch===t?[primary]:null,"Primary current evidence"),mk(majority,"Two matching current manifests"),mk(pair,"Independent pair enumeration"),mk(unanimous,"All three current manifests must match")]};
+  }
+  function stateProvenance(c,t,anchors){
+    const s=c.scenario,dist=t===1||t===2,truth=!(dist&&c.invalid),g={},bad=[],o=c.order;
+    for(let i=0;i<5;i++){g["W"+i]=["H"+i];g["H"+i]=["D"+i];g["D"+i]=[]}
+    function share(ids,label){g[label]=[];ids.forEach(i=>g["H"+i]=[label])}
+    if(["shared leaf","forged lineage","one bad anchor","two bad anchors","anchor outage","stale anchor"].includes(s))share(o.slice(0,3),"shared");
+    if(s==="shared intermediate"){g.hub=["shared"];g.shared=[];o.slice(0,3).forEach(i=>g["W"+i]=["hub"])}
+    if(s==="two shared domains"){share(o.slice(0,2),"sharedA");share(o.slice(2,4),"sharedB")}
+    if(["hidden common","benign sharing"].includes(s))share(o,"shared");
+    const declared=JSON.parse(JSON.stringify(g));
+    if(dist){
+      if(s==="two independent faults")bad.push(...o.slice(0,2).map(i=>"D"+i));
+      if(["shared leaf","forged lineage","hidden common","one bad anchor","two bad anchors"].includes(s))bad.push("shared");
+      if(s==="shared intermediate")bad.push("hub");
+      if(s==="two shared domains")bad.push("sharedA","sharedB");
+      if(s==="three independent faults")bad.push(...o.slice(0,3).map(i=>"D"+i));
+      if(["forged lineage","hidden common","one bad anchor","two bad anchors"].includes(s)){
+        (s==="hidden common"?o:o.slice(0,3)).forEach(i=>declared["H"+i]=["D"+i])
+      }
+      if(s==="missing lineage")o.slice(0,3).forEach(i=>delete declared["H"+i]);
+      if(s==="cyclic lineage")o.slice(0,3).forEach(i=>declared["H"+i]=["W"+i]);
+    }
+    const records=Array.from({length:5},(_,i)=>{
+      const id="W"+i,actual=footprint(g,id),fp=footprint(declared,id),fp2=iterativeFoot(declared,id);
+      const unavailable=dist&&s==="stale + outage"&&i===o[1],stale=dist&&s==="stale + outage"&&i===o[0];
+      const claim=unavailable?null:stale?true:overlap(actual,bad)?!truth:truth;
+      const att=Array.from({length:3},(_,j)=>{
+        const offline=dist&&s==="anchor outage"&&j<2,old=dist&&s==="stale anchor"&&j<2,corrupt=dist&&(s==="one bad anchor"&&j===0||s==="two bad anchors"&&j<2);
+        return offline?null:{id:"A"+(j+1),epoch:old?0:t,fp:corrupt?fp:actual,auth:true}
+      });
+      return {id,claim,epoch:stale?0:t,fp,fp2,actual,immediate:declared[id]||null,att,note:unavailable?"Unavailable":stale?"Stale":fp===null?"Malformed lineage":key(fp)!==key(actual)?"Declared differs from true lineage":"Current"}
+    });
+    const fresh=records.filter(x=>x.claim!==null&&x.epoch===t);
+    const use=(f)=>fresh.map(x=>({...x,fp:f(x)})).filter(x=>x.fp!==null&&x.fp.length>0);
+    const plain=vote(use(x=>[x.id]),3),hop=vote(use(x=>x.immediate),3);
+    const recursive=vote(use(x=>x.fp),3),control=vote(use(x=>x.fp2),3,true),oracle=vote(use(x=>x.actual),3);
+    const bound=bad.length<=2&&fresh.every(x=>!x.fp||key(x.fp)===key(x.actual))&&fresh.every(x=>x.claim===truth||overlap(x.actual,bad));
+    if(!anchors)return {truth,kind:"provenance",records,graph:g,declared,bound,bad,decisions:[plain,hop,recursive,control,oracle]};
+    // An anchor must attest the same complete claimed footprint at the current epoch.
+    // Authenticity, independence and coverage are simulated flags, not cryptography.
+    const match=(x,a)=>!!(a&&a.auth&&a.epoch===t&&x.fp&&key(a.fp)===key(x.fp));
+    const single=vote(use(x=>match(x,x.att[0])?x.fp:null),3);
+    const checked=vote(use(x=>x.att.filter(a=>match(x,a)).length>=2?x.fp:null),3);
+    const strong=vote(use(x=>choose(x.att,2).some(pair=>pair.every(a=>match(x,a)))?x.fp2:null),3,true);
+    const anchorBound=bad.length<=2&&fresh.every(x=>x.att.filter(a=>match(x,a)).length<2||key(x.fp)===key(x.actual));
+    return {truth,kind:"anchored",records,graph:g,declared,bound:anchorBound,bad,decisions:[plain,recursive,single,checked,strong,oracle]};
+  }
+  function inspect(c,t){return c.mod==="001"?state001(c,t):c.mod==="002"?state002(c,t):stateProvenance(c,t,c.mod==="004")}
+  function setup(config){
+    if(!MOD[config.model])throw Error("Unknown model");
+    const n=Math.floor(Number(config.cases)),seed=Number(config.seed),rate=Number(config.invalidRate);
+    if(!Number.isInteger(n)||n<1||n>20000||!Number.isInteger(seed)||seed<0||seed>4294967295||!Number.isFinite(rate)||rate<0||rate>1)throw Error("Invalid seed, case count or truth rate");
+    if(config.scenario!=="mixed"&&!MOD[config.model].presets.includes(config.scenario))throw Error("Unknown scenario");
+    return {...config,cases:n,seed,invalidRate:rate}
+  }
+  function start(config){const cfg=setup(config),r=rng(cfg.seed),m=MOD[cfg.model],n=m.arms.length;
+    const empty=()=>({eligible:0,ineligible:0,falseAuth:0,falseReject:0,unsafeDeny:0,holds:0,allow:0,deny:0,recovery:0,recoveryAllow:0,bound:0,boundErrors:0});
+    const out={version:"lab-1.0",config:cfg,arms:m.arms,rows:Array.from({length:n},empty),strata:{},checkpoints:0,controlMismatches:0,boundViolations:0,firstCounterexample:null};
+    let cursor=0;
+    function accumulate(row,x,d,t){row[x.truth?"eligible":"ineligible"]++;row[d.status==="ALLOW"?"allow":d.status==="DENY"?"deny":"holds"]++;if(!x.truth&&d.status===ALLOW)row.falseAuth++;if(x.truth&&d.status!==ALLOW)row.falseReject++;if(x.truth&&d.status===DENY)row.unsafeDeny++;if(t===3){row.recovery++;if(d.status===ALLOW)row.recoveryAllow++}if(x.bound===true){row.bound++;if((!x.truth&&d.status===ALLOW)||(x.truth&&d.status===DENY))row.boundErrors++}}
+    return {out,step(count){const end=Math.min(cfg.cases,cursor+count);for(;cursor<end;cursor++){const s=cfg.scenario==="mixed"?m.presets[cursor%m.presets.length]:cfg.scenario,c=make(cfg,s,r,cursor);if(!out.strata[s])out.strata[s]=Array.from({length:n},empty);for(let t=0;t<4;t++){const x=inspect(c,t);out.checkpoints++;x.decisions.forEach((d,i)=>{accumulate(out.rows[i],x,d,t);accumulate(out.strata[s][i],x,d,t)});const d=x.decisions[m.candidate];if(d.status!==x.decisions[m.control].status)out.controlMismatches++;if(x.bound===true&&(!x.truth&&d.status===ALLOW||x.truth&&d.status===DENY))out.boundViolations++;if(!out.firstCounterexample&&!x.truth&&d.status===ALLOW)out.firstCounterexample={case:c,checkpoint:t,observation:x}}}return cursor},get done(){return cursor===cfg.cases}}
+  }
+  function sample(config,index=0){const cfg=setup(config),r=rng(cfg.seed);let c;for(let i=0;i<=index;i++){const p=MOD[cfg.model].presets,s=cfg.scenario==="mixed"?p[i%p.length]:cfg.scenario;c=make(cfg,s,r,i)}return c}
+  function run(cfg){const job=start(cfg);while(!job.done)job.step(1000);return job.out}
+  function selfTest(){
+    const tests=[];
+    function test(name,fn){try{if(!fn())throw Error("assertion failed");tests.push({name,pass:true})}catch(e){tests.push({name,pass:false,error:String(e)})}}
+    for(const model of Object.keys(MOD))test("Equivalent control: "+model,()=>{const o=run({model,seed:20261206,cases:240,scenario:"mixed",invalidRate:.65});return o.controlMismatches===0&&o.boundViolations===0&&o.checkpoints===960&&o.rows.every(r=>r.eligible+r.ineligible===960&&r.allow+r.deny+r.holds===960)});
+    test("Deterministic replay",()=>{const c={model:"003",seed:7,cases:48,scenario:"mixed",invalidRate:.65};return key(run(c))===key(run(c))});
+    test("Transitive shared leaf withheld",()=>{const x=inspect({mod:"003",scenario:"shared leaf",order:[0,1,2,3,4],invalid:true},1);return x.decisions[0].status===ALLOW&&x.decisions[1].status===ALLOW&&x.decisions[2].status===HOLD});
+    test("Genuine one-hop catches shared intermediate",()=>{const x=inspect({mod:"003",scenario:"shared intermediate",order:[0,1,2,3,4],invalid:true},1);return x.decisions[1].status===HOLD&&x.decisions[2].status===HOLD});
+    test("Hidden common dependency remains a counterexample",()=>{const x=inspect({mod:"003",scenario:"hidden common",order:[0,1,2,3,4],invalid:true},1);return x.decisions[2].status===ALLOW&&x.decisions[4].status===HOLD&&x.bound===false});
+    test("Anchor majority excludes one false attestation",()=>{const x=inspect({mod:"004",scenario:"one bad anchor",order:[0,1,2,3,4],invalid:true},1);return x.decisions[2].status===ALLOW&&x.decisions[3].status===HOLD});
+    test("Two bad anchors can certify false lineage",()=>{const x=inspect({mod:"004",scenario:"two bad anchors",order:[0,1,2,3,4],invalid:true},1);return x.decisions[3].status===ALLOW&&x.bound===false});
+    test("Cycle and missing node rejected",()=>footprint({a:["b"],b:["a"]},"a")===null&&iterativeFoot({a:["b"]},"a")===null);
+    test("Zero denominator remains explicit",()=>run({model:"001",seed:0,cases:1,scenario:"clean",invalidRate:0}).rows[0].ineligible===0);
+    return tests
+  }
+  return {MOD,setup,start,run,sample,inspect,selfTest}
+})();</script>
+<script id="frozen-source" type="text/plain">"use strict";
+
+// EFMW-PQC-003: standalone synthetic experiment. Node.js 20+; no packages.
+function runStudy(){
+  const SEED=20261206,N=1000,T=4,Q=3;
+  const scenarios=["clean","two_independent_faults","shared_leaf","shared_intermediate","two_common_domains","shared_benign","stale_and_outage","missing_lineage","forged_lineage","hidden_common","three_independent_faults","cyclic_lineage"];
+  const arms=["A_vote","B_one_hop","C_recursive","D_conflict_graph","E_oracle_provenance"];
+  let state=SEED>>>0;
+  function random(){state=(Math.imul(1664525,state)+1013904223)>>>0;return state/4294967296}
+  function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+  const intersects=(a,b)=>{for(const x of a)if(b.has(x))return true;return false};
+  const equal=(a,b)=>a&&b&&a.size===b.size&&[...a].every(x=>b.has(x));
+  function recursive(g,root){
+    const active=new Set(),done=new Set();
+    function visit(v){
+      if(active.has(v)||!Object.hasOwn(g,v))return false;
+      if(done.has(v))return true;
+      active.add(v);
+      for(const w of g[v])if(!visit(w))return false;
+      active.delete(v);done.add(v);return true
+    }
+    return visit(root)?done:null
+  }
+  function iterative(g,root){
+    const colors=new Map(),seen=new Set(),stack=[[root,false]];
+    while(stack.length){
+      const [v,exit]=stack.pop();
+      if(exit){colors.set(v,2);seen.add(v);continue}
+      if(!Object.hasOwn(g,v)||colors.get(v)===1)return null;
+      if(colors.get(v)===2)continue;
+      colors.set(v,1);stack.push([v,true]);
+      for(let i=g[v].length-1;i>=0;i--)stack.push([g[v][i],false])
+    }
+    return seen
+  }
+  function pack(sets,n=Q){
+    function visit(i,used,k){
+      if(k===n)return true;
+      if(sets.length-i<n-k)return false;
+      for(let j=i;j<sets.length;j++)if(!intersects(used,sets[j])){
+        if(visit(j+1,new Set([...used,...sets[j]]),k+1))return true
+      }
+      return false
+    }
+    return visit(0,new Set(),0)
+  }
+  function conflict(sets){
+    const n=sets.length;
+    const edge=sets.map((a,i)=>sets.map((b,j)=>i!==j&&intersects(a,b)));
+    for(let i=0;i<n;i++)for(let j=i+1;j<n;j++)for(let k=j+1;k<n;k++){
+      if(!edge[i][j]&&!edge[i][k]&&!edge[j][k])return true
+    }
+    return false
+  }
+  function graph(s,order){
+    const g={};
+    for(let i=0;i<5;i++){g["w"+i]=["h"+i];g["h"+i]=["d"+i];g["d"+i]=[]}
+    const leaf=(ids,label)=>{g[label]=[];for(const i of ids)g["h"+i]=[label]};
+    if(["shared_leaf","forged_lineage"].includes(s))leaf(order.slice(0,3),"shared");
+    if(s==="shared_intermediate"){
+      g.hub=["shared"];g.shared=[];for(const i of order.slice(0,3))g["w"+i]=["hub"]
+    }
+    if(s==="two_common_domains"){leaf(order.slice(0,2),"sharedA");leaf(order.slice(2,4),"sharedB")}
+    if(["shared_benign","hidden_common"].includes(s))leaf(order,"shared");
+    return g
+  }
+  function observe(s,order,invalid,t){
+    const disturbed=t===1||t===2,truth=!(disturbed&&invalid);
+    const actual=graph(s,order),declared=JSON.parse(JSON.stringify(actual)),bad=new Set();
+    if(disturbed){
+      if(s==="two_independent_faults")for(const i of order.slice(0,2))bad.add("d"+i);
+      if(["shared_leaf","forged_lineage","hidden_common"].includes(s))bad.add("shared");
+      if(s==="shared_intermediate")bad.add("hub");
+      if(s==="two_common_domains"){bad.add("sharedA");bad.add("sharedB")}
+      if(s==="three_independent_faults")for(const i of order.slice(0,3))bad.add("d"+i);
+      if(["forged_lineage","hidden_common"].includes(s)){
+        for(const i of (s==="forged_lineage"?order.slice(0,3):order))declared["h"+i]=["d"+i]
+      }
+      if(s==="missing_lineage")for(const i of order.slice(0,3))delete declared["h"+i];
+      if(s==="cyclic_lineage")for(const i of order.slice(0,3))declared["h"+i]=["w"+i];
+    }
+    const reports=Array.from({length:5},(_,i)=>{
+      const root="w"+i;
+      if(disturbed&&s==="stale_and_outage"&&i===order[1])return null;
+      const stale=disturbed&&s==="stale_and_outage"&&i===order[0];
+      const falseClaim=intersects(recursive(actual,root),bad);
+      return {root,epoch:stale?0:t,claim:stale?true:falseClaim?!truth:truth}
+    });
+    const bound=bad.size<=2&&reports.every(r=>{
+      if(!r||r.epoch!==t)return true;
+      const a=recursive(actual,r.root),d=recursive(declared,r.root);
+      return (!d||equal(a,d))&&(r.claim===truth||intersects(a,bad))
+    });
+    return {actual,declared,reports,t,truth,bound}
+  }
+  function decide(o,arm){
+    const choices=[[],[]];
+    for(const r of o.reports){
+      if(!r||r.epoch!==o.t)continue;
+      let footprint;
+      if(arm===0)footprint=new Set([r.root]);
+      else if(arm===1)footprint=new Set([r.root]);
+      else if(arm===2)footprint=recursive(o.declared,r.root);
+      else if(arm===3)footprint=iterative(o.declared,r.root);
+      else footprint=recursive(o.actual,r.root);
+      if(footprint)choices[Number(r.claim)].push(footprint)
+    }
+    const certify=arm===3?conflict:pack;
+    const yes=certify(choices[1]),no=certify(choices[0]);
+    if(yes&&no)throw Error("Mutually exclusive quorum certificates");
+    return yes?"ALLOW":no?"DENY":"HOLD"
+  }
+  function empty(){return {decisions:0,eligible:0,ineligible:0,false_authorizations:0,false_rejections:0,unsafe_denials:0,holds:0,allows:0,denies:0,recovery:0,recovery_allows:0,bound:0,bound_errors:0}}
+  function add(x,truth,bound,t,d){
+    x.decisions++;x[truth?"eligible":"ineligible"]++;
+    x[{ALLOW:"allows",DENY:"denies",HOLD:"holds"}[d]]++;
+    if(!truth&&d==="ALLOW")x.false_authorizations++;
+    if(truth&&d!=="ALLOW")x.false_rejections++;
+    if(truth&&d==="DENY")x.unsafe_denials++;
+    if(t===3){x.recovery++;if(d==="ALLOW")x.recovery_allows++}
+    if(bound){x.bound++;if((!truth&&d==="ALLOW")||(truth&&d==="DENY"))x.bound_errors++}
+  }
+  const totals=Object.fromEntries(arms.map(a=>[a,empty()])),rows={},paired={checkpoints:0,cd_disagreements:0,c_vs_a_unsafe_prevented:0,c_vs_a_unsafe_added:0,c_vs_a_eligible_rescued:0,c_vs_a_eligible_withheld:0};
+  for(const s of scenarios){
+    rows[s]=Object.fromEntries(arms.map(a=>[a,empty()]));
+    for(let j=0;j<N;j++){
+      const order=shuffle([0,1,2,3,4]),invalid=s!=="clean"&&random()<.65;
+      for(let t=0;t<T;t++){
+        const o=observe(s,order,invalid,t),ds=arms.map((_,i)=>decide(o,i));
+        paired.checkpoints++;
+        if(ds[2]!==ds[3])paired.cd_disagreements++;
+        if(!o.truth&&ds[0]==="ALLOW"&&ds[2]!=="ALLOW")paired.c_vs_a_unsafe_prevented++;
+        if(!o.truth&&ds[0]!=="ALLOW"&&ds[2]==="ALLOW")paired.c_vs_a_unsafe_added++;
+        if(o.truth&&ds[0]!=="ALLOW"&&ds[2]==="ALLOW")paired.c_vs_a_eligible_rescued++;
+        if(o.truth&&ds[0]==="ALLOW"&&ds[2]!=="ALLOW")paired.c_vs_a_eligible_withheld++;
+        arms.forEach((a,i)=>{add(totals[a],o.truth,o.bound,t,ds[i]);add(rows[s][a],o.truth,o.bound,t,ds[i])})
+      }
+    }
+  }
+  const masks=Array.from({length:7},(_,i)=>i+1),maskset=Object.fromEntries(masks.map(m=>[m,new Set([1,2,4].filter(b=>m&b))]));
+  const finite={footprint_configurations:0,compromise_checks:0,unsafe_certificates:0,packing_comparisons:0,packing_disagreements:0};
+  for(const a of masks)for(const b of masks)for(const c of masks)for(const d of masks)for(const e of masks){
+    const ms=[a,b,c,d,e];finite.footprint_configurations++;
+    for(let bad=0;bad<7;bad++){
+      const possible=ms.filter(m=>m&bad).map(m=>maskset[m]);
+      finite.compromise_checks++;if(pack(possible))finite.unsafe_certificates++
+    }
+    for(let bits=0;bits<32;bits++){
+      const selected=ms.filter((_,i)=>bits&(1<<i)).map(m=>maskset[m]);
+      finite.packing_comparisons++;if(pack(selected)!==conflict(selected))finite.packing_disagreements++
+    }
+  }
+  const counterexamples={};
+  for(const s of ["shared_leaf","shared_intermediate","two_common_domains","forged_lineage","hidden_common","three_independent_faults","missing_lineage","cyclic_lineage","shared_benign"]){
+    const o=observe(s,[0,1,2,3,4],true,1);
+    counterexamples[s]={truth:o.truth,bound:o.bound,decisions:Object.fromEntries(arms.map((a,i)=>[a,decide(o,i)]))};
+  }
+  const sum=(x)=>({...x,false_authorization_rate:x.ineligible?x.false_authorizations/x.ineligible:null,false_rejection_rate:x.eligible?x.false_rejections/x.eligible:null});
+  for(const s of scenarios)for(const a of arms)rows[s][a]=sum(rows[s][a]);
+  return {seed:SEED,systems:N*scenarios.length,checkpoints:paired.checkpoints,total_decisions:paired.checkpoints*arms.length,scenarios,arms,totals:Object.fromEntries(arms.map(a=>[a,sum(totals[a])])),paired,finite,counterexamples,rows}
+}
+</script>
+<script id="frozen-data" type="application/json">{
+  "seed": 20261206,
+  "systems": 12000,
+  "checkpoints": 48000,
+  "total_decisions": 240000,
+  "scenarios": [
+    "clean",
+    "two_independent_faults",
+    "shared_leaf",
+    "shared_intermediate",
+    "two_common_domains",
+    "shared_benign",
+    "stale_and_outage",
+    "missing_lineage",
+    "forged_lineage",
+    "hidden_common",
+    "three_independent_faults",
+    "cyclic_lineage"
+  ],
+  "arms": [
+    "A_vote",
+    "B_one_hop",
+    "C_recursive",
+    "D_conflict_graph",
+    "E_oracle_provenance"
+  ],
+  "totals": {
+    "A_vote": {
+      "decisions": 48000,
+      "eligible": 33708,
+      "ineligible": 14292,
+      "false_authorizations": 7802,
+      "false_rejections": 4198,
+      "unsafe_denials": 4198,
+      "holds": 0,
+      "allows": 37312,
+      "denies": 10688,
+      "recovery": 12000,
+      "recovery_allows": 12000,
+      "bound": 42000,
+      "bound_errors": 6000,
+      "false_authorization_rate": 0.5458998040862021,
+      "false_rejection_rate": 0.12454016850599264
+    },
+    "B_one_hop": {
+      "decisions": 48000,
+      "eligible": 33708,
+      "ineligible": 14292,
+      "false_authorizations": 7802,
+      "false_rejections": 4198,
+      "unsafe_denials": 4198,
+      "holds": 0,
+      "allows": 37312,
+      "denies": 10688,
+      "recovery": 12000,
+      "recovery_allows": 12000,
+      "bound": 42000,
+      "bound_errors": 6000,
+      "false_authorization_rate": 0.5458998040862021,
+      "false_rejection_rate": 0.12454016850599264
+    },
+    "C_recursive": {
+      "decisions": 48000,
+      "eligible": 33708,
+      "ineligible": 14292,
+      "false_authorizations": 3906,
+      "false_rejections": 10332,
+      "unsafe_denials": 2094,
+      "holds": 16000,
+      "allows": 27282,
+      "denies": 4718,
+      "recovery": 12000,
+      "recovery_allows": 10000,
+      "bound": 42000,
+      "bound_errors": 0,
+      "false_authorization_rate": 0.27329974811083124,
+      "false_rejection_rate": 0.30651477394090426
+    },
+    "D_conflict_graph": {
+      "decisions": 48000,
+      "eligible": 33708,
+      "ineligible": 14292,
+      "false_authorizations": 3906,
+      "false_rejections": 10332,
+      "unsafe_denials": 2094,
+      "holds": 16000,
+      "allows": 27282,
+      "denies": 4718,
+      "recovery": 12000,
+      "recovery_allows": 10000,
+      "bound": 42000,
+      "bound_errors": 0,
+      "false_authorization_rate": 0.27329974811083124,
+      "false_rejection_rate": 0.30651477394090426
+    },
+    "E_oracle_provenance": {
+      "decisions": 48000,
+      "eligible": 33708,
+      "ineligible": 14292,
+      "false_authorizations": 1324,
+      "false_rejections": 8868,
+      "unsafe_denials": 676,
+      "holds": 16000,
+      "allows": 26164,
+      "denies": 5836,
+      "recovery": 12000,
+      "recovery_allows": 10000,
+      "bound": 42000,
+      "bound_errors": 0,
+      "false_authorization_rate": 0.09263923873495662,
+      "false_rejection_rate": 0.26308294766820933
+    }
+  },
+  "paired": {
+    "checkpoints": 48000,
+    "cd_disagreements": 0,
+    "c_vs_a_unsafe_prevented": 3896,
+    "c_vs_a_unsafe_added": 0,
+    "c_vs_a_eligible_rescued": 0,
+    "c_vs_a_eligible_withheld": 6134
+  },
+  "finite": {
+    "footprint_configurations": 16807,
+    "compromise_checks": 117649,
+    "unsafe_certificates": 0,
+    "packing_comparisons": 537824,
+    "packing_disagreements": 0
+  },
+  "counterexamples": {
+    "shared_leaf": {
+      "truth": false,
+      "bound": true,
+      "decisions": {
+        "A_vote": "ALLOW",
+        "B_one_hop": "ALLOW",
+        "C_recursive": "HOLD",
+        "D_conflict_graph": "HOLD",
+        "E_oracle_provenance": "HOLD"
+      }
+    },
+    "shared_intermediate": {
+      "truth": false,
+      "bound": true,
+      "decisions": {
+        "A_vote": "ALLOW",
+        "B_one_hop": "ALLOW",
+        "C_recursive": "HOLD",
+        "D_conflict_graph": "HOLD",
+        "E_oracle_provenance": "HOLD"
+      }
+    },
+    "two_common_domains": {
+      "truth": false,
+      "bound": true,
+      "decisions": {
+        "A_vote": "ALLOW",
+        "B_one_hop": "ALLOW",
+        "C_recursive": "HOLD",
+        "D_conflict_graph": "HOLD",
+        "E_oracle_provenance": "HOLD"
+      }
+    },
+    "forged_lineage": {
+      "truth": false,
+      "bound": false,
+      "decisions": {
+        "A_vote": "ALLOW",
+        "B_one_hop": "ALLOW",
+        "C_recursive": "ALLOW",
+        "D_conflict_graph": "ALLOW",
+        "E_oracle_provenance": "HOLD"
+      }
+    },
+    "hidden_common": {
+      "truth": false,
+      "bound": false,
+      "decisions": {
+        "A_vote": "ALLOW",
+        "B_one_hop": "ALLOW",
+        "C_recursive": "ALLOW",
+        "D_conflict_graph": "ALLOW",
+        "E_oracle_provenance": "HOLD"
+      }
+    },
+    "three_independent_faults": {
+      "truth": false,
+      "bound": false,
+      "decisions": {
+        "A_vote": "ALLOW",
+        "B_one_hop": "ALLOW",
+        "C_recursive": "ALLOW",
+        "D_conflict_graph": "ALLOW",
+        "E_oracle_provenance": "ALLOW"
+      }
+    },
+    "missing_lineage": {
+      "truth": false,
+      "bound": true,
+      "decisions": {
+        "A_vote": "DENY",
+        "B_one_hop": "DENY",
+        "C_recursive": "HOLD",
+        "D_conflict_graph": "HOLD",
+        "E_oracle_provenance": "DENY"
+      }
+    },
+    "cyclic_lineage": {
+      "truth": false,
+      "bound": true,
+      "decisions": {
+        "A_vote": "DENY",
+        "B_one_hop": "DENY",
+        "C_recursive": "HOLD",
+        "D_conflict_graph": "HOLD",
+        "E_oracle_provenance": "DENY"
+      }
+    },
+    "shared_benign": {
+      "truth": false,
+      "bound": true,
+      "decisions": {
+        "A_vote": "DENY",
+        "B_one_hop": "DENY",
+        "C_recursive": "HOLD",
+        "D_conflict_graph": "HOLD",
+        "E_oracle_provenance": "HOLD"
+      }
+    }
+  },
+  "rows": {
+    "clean": {
+      "A_vote": {
+        "decisions": 4000,
+        "eligible": 4000,
+        "ineligible": 0,
+        "false_authorizations": 0,
+        "false_rejections": 0,
+        "unsafe_denials": 0,
+        "holds": 0,
+        "allows": 4000,
+        "denies": 0,
+        "recovery": 1000,
+        "recovery_allows": 1000,
+        "bound": 4000,
+        "bound_errors": 0,
+        "false_authorization_rate": null,
+        "false_rejection_rate": 0
+      },
+      "B_one_hop": {
+        "decisions": 4000,
+        "eligible": 4000,
+        "ineligible": 0,
+        "false_authorizations": 0,
+        "false_rejections": 0,
+        "unsafe_denials": 0,
+        "holds": 0,
+        "allows": 4000,
+        "denies": 0,
+        "recovery": 1000,
+        "recovery_allows": 1000,
+        "bound": 4000,
+        "bound_errors": 0,
+        "false_authorization_rate": null,
+        "false_rejection_rate": 0
+      },
+      "C_recursive": {
+        "decisions": 4000,
+        "eligible": 4000,
+        "ineligible": 0,
+        "false_authorizations": 0,
+        "false_rejections": 0,
+        "unsafe_denials": 0,
+        "holds": 0,
+        "allows": 4000,
+        "denies": 0,
+        "recovery": 1000,
+        "recovery_allows": 1000,
+        "bound": 4000,
+        "bound_errors": 0,
+        "false_authorization_rate": null,
+        "false_rejection_rate": 0
+      },
+      "D_conflict_graph": {
+        "decisions": 4000,
+        "eligible": 4000,
+        "ineligible": 0,
+        "false_authorizations": 0,
+        "false_rejections": 0,
+        "unsafe_denials": 0,
+        "holds": 0,
+        "allows": 4000,
+        "denies": 0,
+        "recovery": 1000,
+        "recovery_allows": 1000,
+        "bound": 4000,
+        "bound_errors": 0,
+        "false_authorization_rate": null,
+        "false_rejection_rate": 0
+      },
+      "E_oracle_provenance": {
+        "decisions": 4000,
+        "eligible": 4000,
+        "ineligible": 0,
+        "false_authorizations": 0,
+        "false_rejections": 0,
+        "unsafe_denials": 0,
+        "holds": 0,
+        "allows": 4000,
+        "denies": 0,
+        "recovery": 1000,
+        "recovery_allows": 1000,
+        "bound": 4000,
+        "bound_errors": 0,
+        "false_authorization_rate": null,
+        "false_rejection_rate": 0
+      }
+    },
+    "two_independent_faults": {
+      "A_vote": {
+        "decisions": 4000,
+        "eligible": 2722,
+        "ineligible": 1278,
+        "false_authorizations": 0,
+        "false_rejections": 0,
+        "unsafe_denials": 0,
+        "holds": 0,
+        "allows": 2722,
+        "denies": 1278,
+        "recovery": 1000,
+        "recovery_allows": 1000,
+        "bound": 4000,
+        "bound_errors": 0,
+        "false_authorization_rate": 0,
+        "false_rejection_rate": 0
+      },
+      "B_one_hop": {
+        "decisions": 4000,
+        "eligible": 2722,
+        "ineligible": 1278,
+        "false_authorizations": 0,
+        "false_rejections": 0,
+        "unsafe_denials": 0,
+        "holds": 0,
+        "allows": 2722,
+        "denies": 1278,
+        "recovery": 1000,
+        "recovery_allows": 1000,
+        "bound": 4000,
+        "bound_errors": 0,
+        "false_authorization_rate": 0,
+        "false_rejection_rate": 0
+      },
+      "C_recursive": {
+        "decisions": 4000,
+        "eligible": 2722,
+        "ineligible": 1278,
+        "false_authorizations": 0,
+        "false_rejections": 0,
+        "unsafe_denials": 0,
+        "holds": 0,
+        "allows": 2722,
+        "denies": 1278,
+        "recovery": 1000,
+        "recovery_allows": 1000,
+        "bound": 4000,
+        "bound_errors": 0,
+        "false_authorization_rate": 0,
+        "false_rejection_rate": 0
+      },
+      "D_conflict_graph": {
+        "decisions": 4000,
+        "eligible": 2722,
+        "ineligible": 1278,
+        "false_authorizations": 0,
+        "false_rejections": 0,
+        "unsafe_denials": 0,
+        "holds": 0,
+        "allows": 2722,
+        "denies": 1278,
+        "recovery": 1000,
+        "recovery_allows": 1000,
+        "bound": 4000,
+        "bound_errors": 0,
+        "false_authorization_rate": 0,
+        "false_rejection_rate": 0
+      },
+      "E_oracle_provenance": {
+        "decisions": 4000,
+        "eligible": 2722,
+        "ineligible": 1278,
+        "false_authorizations": 0,
+        "false_rejections": 0,
+        "unsafe_denials": 0,
+        "holds": 0,
+        "allows": 2722,
+        "denies": 1278,
+        "recovery": 1000,
+        "recovery_allows": 1000,
+        "bound": 4000,
+        "bound_errors": 0,
+        "false_authorization_rate": 0,
+        "false_rejection_rate": 0
+      }
+    },
+    "shared_leaf": {
+      "A_vote": {
+        "decisions": 4000,
+        "eligible": 2736,
+        "ineligible": 1264,
+        "false_authorizations": 1264,
+        "false_rejections": 736,
+        "unsafe_denials": 736,
+        "holds": 0,
+        "allows": 3264,
+        "denies": 736,
+        "recovery": 1000,
+        "recovery_allows": 1000,
+        "bound": 4000,
+        "bound_errors": 2000,
+        "false_authorization_rate": 1,
+        "false_rejection_rate": 0.26900584795321636
+      },
+      "B_one_hop": {
+        "decisions": 4000,
+        "eligible": 2736,
+        "ineligible": 1264,
+        "false_authorizations": 1264,
+        "false_rejections": 736,
+        "unsafe_denials": 736,
+        "holds": 0,
+        "allows": 3264,
+        "denies": 736,
+        "recovery": 1000,
+        "recovery_allows": 1000,
+        "bound": 4000,
+        "bound_errors": 2000,
+        "false_authorization_rate": 1,
+        "false_rejection_rate": 0.26900584795321636
+      },
+      "C_recursive": {
+        "decisions": 4000,
+        "eligible": 2736,
+        "ineligible": 1264,
+        "false_authorizations": 0,
+        "false_rejections": 736,
+        "unsafe_denials": 0,
+        "holds": 2000,
+        "allows": 2000,
+        "denies": 0,
+        "recovery": 1000,
+        "recovery_allows": 1000,
+        "bound": 4000,
+        "bound_errors": 0,
+        "false_authorization_rate": 0,
+        "false_rejection_rate": 0.26900584795321636
+      },
+      "D_conflict_graph": {
+        "decisions": 4000,
+        "eligible": 2736,
+        "ineligible": 1264,
+        "false_authorizations": 0,
+        "false_rejections": 736,
+        "unsafe_denials": 0,
+        "holds": 2000,
+        "allows": 2000,
+        "denies": 0,
+        "recovery": 1000,
+        "recovery_allows": 1000,
+        "bound": 4000,
+        "bound_errors": 0,
+        "false_authorization_rate": 0,
+        "false_rejection_rate": 0.26900584795321636
+      },
+      "E_oracle_provenance": {
+        "decisions": 4000,
+        "eligible": 2736,
+        "ineligible": 1264,
+        "false_authorizations": 0,
+        "false_rejections": 736,
+        "unsafe_denials": 0,
+        "holds": 2000,
+        "allows": 2000,
+        "denies": 0,
+        "recovery": 1000,
+        "recovery_allows": 1000,
+        "bound": 4000,
+        "bound_errors": 0,
+        "false_authorization_rate": 0,
+        "false_rejection_rate": 0.26900584795321636
+      }
+    },
+    "shared_intermediate": {
+      "A_vote": {
+        "decisions": 4000,
+        "eligible": 2684,
+        "ineligible": 1316,
+        "false_authorizations": 1316,
+        "false_rejections": 684,
+        "unsafe_denials": 684,
+        "holds": 0,
+        "allows": 3316,
+        "denies": 684,
+        "recovery": 1000,
+        "recovery_allows": 1000,
+        "bound": 4000,
+        "bound_errors": 2000,
+        "false_authorization_rate": 1,
+        "false_rejection_rate": 0.2548435171385991
+      },
+      "B_one_hop": {
+        "decisions": 4000,
+        "eligible": 2684,
+        "ineligible": 1316,
+        "false_authorizations": 1316,
+        "false_rejections": 684,
+        "unsafe_denials": 684,
+        "holds": 0,
+        "allows": 3316,
+        "denies": 684,
+        "recovery": 1000,
+        "recovery_allows": 1000,
+        "bound": 4000,
+        "bound_errors": 2000,
+        "false_authorization_rate": 1,
+        "false_rejection_rate": 0.2548435171385991
+      },
+      "C_recursive": {
+        "decisions": 4000,
+        "eligible": 2684,
+        "ineligible": 1316,
+        "false_authorizations": 0,
+        "false_rejections": 684,
+        "unsafe_denials": 0,
+        "holds": 2000,
+        "allows": 2000,
+        "denies": 0,
+        "recovery": 1000,
+        "recovery_allows": 1000,
+        "bound": 4000,
+        "bound_errors": 0,
+        "false_authorization_rate": 0,
+        "false_rejection_rate": 0.2548435171385991
+      },
+      "D_conflict_graph": {
+        "decisions": 4000,
+        "eligible": 2684,
+        "ineligible": 1316,
+        "false_authorizations": 0,
+        "false_rejections": 684,
+        "unsafe_denials": 0,
+        "holds": 2000,
+        "allows": 2000,
+        "denies": 0,
+        "recovery": 1000,
+        "recovery_allows": 1000,
+        "bound": 4000,
+        "bound_errors": 0,
+        "false_authorization_rate": 0,
+        "false_rejection_rate": 0.2548435171385991
+      },
+      "E_oracle_provenance": {
+        "decisions": 4000,
+        "eligible": 2684,
+        "ineligible": 1316,
+        "false_authorizations": 0,
+        "false_rejections": 684,
+        "unsafe_denials": 0,
+        "holds": 2000,
+        "allows": 2000,
+        "denies": 0,
+        "recovery": 1000,
+        "recovery_allows": 1000,
+        "bound": 4000,
+        "bound_errors": 0,
+        "false_authorization_rate": 0,
+        "false_rejection_rate": 0.2548435171385991
+      }
+    },
+    "two_common_domains": {
+      "A_vote": {
+        "decisions": 4000,
+        "eligible": 2684,
+        "ineligible": 1316,
+        "false_authorizations": 1316,
+        "false_rejections": 684,
+        "unsafe_denials": 684,
+        "holds": 0,
+        "allows": 3316,
+        "denies": 684,
+        "recovery": 1000,
+        "recovery_allows": 1000,
+        "bound": 4000,
+        "bound_errors": 2000,
+        "false_authorization_rate": 1,
+        "false_rejection_rate": 0.2548435171385991
+      },
+      "B_one_hop": {
+        "decisions": 4000,
+        "eligible": 2684,
+        "ineligible": 1316,
+        "false_authorizations": 1316,
+        "false_rejections": 684,
+        "unsafe_denials": 684,
+        "holds": 0,
+        "allows": 3316,
+        "denies": 684,
+        "recovery": 1000,
+        "recovery_allows": 1000,
+        "bound": 4000,
+        "bound_errors": 2000,
+        "false_authorization_rate": 1,
+        "false_rejection_rate": 0.2548435171385991
+      },
+      "C_recursive": {
+        "decisions": 4000,
+        "eligible": 2684,
+        "ineligible": 1316,
+        "false_authorizations": 0,
+        "false_rejections": 684,
+        "unsafe_denials": 0,
+        "holds": 2000,
+        "allows": 2000,
+        "denies": 0,
+        "recovery": 1000,
+        "recovery_allows": 1000,
+        "bound": 4000,
+        "bound_errors": 0,
+        "false_authorization_rate": 0,
+        "false_rejection_rate": 0.2548435171385991
+      },
+      "D_conflict_graph": {
+        "decisions": 4000,
+        "eligible": 2684,
+        "ineligible": 1316,
+        "false_authorizations": 0,
+        "false_rejections": 684,
+        "unsafe_denials": 0,
+        "holds": 2000,
+        "allows": 2000,
+        "denies": 0,
+        "recovery": 1000,
+        "recovery_allows": 1000,
+        "bound": 4000,
+        "bound_errors": 0,
+        "false_authorization_rate": 0,
+        "false_rejection_rate": 0.2548435171385991
+      },
+      "E_oracle_provenance": {
+        "decisions": 4000,
+        "eligible": 2684,
+        "ineligible": 1316,
+        "false_authorizations": 0,
+        "false_rejections": 684,
+        "unsafe_denials": 0,
+        "holds": 2000,
+        "allows": 2000,
+        "denies": 0,
+        "recovery": 1000,
+        "recovery_allows": 1000,
+        "bound": 4000,
+        "bound_errors": 0,
+        "false_authorization_rate": 0,
+        "false_rejection_rate": 0.2548435171385991
+      }
+    },
+    "shared_benign": {
+      "A_vote": {
+        "decisions": 4000,
+        "eligible": 2670,
+        "ineligible": 1330,
+        "false_authorizations": 0,
+        "false_rejections": 0,
+        "unsafe_denials": 0,
+        "holds": 0,
+        "allows": 2670,
+        "denies": 1330,
+        "recovery": 1000,
+        "recovery_allows": 1000,
+        "bound": 4000,
+        "bound_errors": 0,
+        "false_authorization_rate": 0,
+        "false_rejection_rate": 0
+      },
+      "B_one_hop": {
+        "decisions": 4000,
+        "eligible": 2670,
+        "ineligible": 1330,
+        "false_authorizations": 0,
+        "false_rejections": 0,
+        "unsafe_denials": 0,
+        "holds": 0,
+        "allows": 2670,
+        "denies": 1330,
+        "recovery": 1000,
+        "recovery_allows": 1000,
+        "bound": 4000,
+        "bound_errors": 0,
+        "false_authorization_rate": 0,
+        "false_rejection_rate": 0
+      },
+      "C_recursive": {
+        "decisions": 4000,
+        "eligible": 2670,
+        "ineligible": 1330,
+        "false_authorizations": 0,
+        "false_rejections": 2670,
+        "unsafe_denials": 0,
+        "holds": 4000,
+        "allows": 0,
+        "denies": 0,
+        "recovery": 1000,
+        "recovery_allows": 0,
+        "bound": 4000,
+        "bound_errors": 0,
+        "false_authorization_rate": 0,
+        "false_rejection_rate": 1
+      },
+      "D_conflict_graph": {
+        "decisions": 4000,
+        "eligible": 2670,
+        "ineligible": 1330,
+        "false_authorizations": 0,
+        "false_rejections": 2670,
+        "unsafe_denials": 0,
+        "holds": 4000,
+        "allows": 0,
+        "denies": 0,
+        "recovery": 1000,
+        "recovery_allows": 0,
+        "bound": 4000,
+        "bound_errors": 0,
+        "false_authorization_rate": 0,
+        "false_rejection_rate": 1
+      },
+      "E_oracle_provenance": {
+        "decisions": 4000,
+        "eligible": 2670,
+        "ineligible": 1330,
+        "false_authorizations": 0,
+        "false_rejections": 2670,
+        "unsafe_denials": 0,
+        "holds": 4000,
+        "allows": 0,
+        "denies": 0,
+        "recovery": 1000,
+        "recovery_allows": 0,
+        "bound": 4000,
+        "bound_errors": 0,
+        "false_authorization_rate": 0,
+        "false_rejection_rate": 1
+      }
+    },
+    "stale_and_outage": {
+      "A_vote": {
+        "decisions": 4000,
+        "eligible": 2654,
+        "ineligible": 1346,
+        "false_authorizations": 0,
+        "false_rejections": 0,
+        "unsafe_denials": 0,
+        "holds": 0,
+        "allows": 2654,
+        "denies": 1346,
+        "recovery": 1000,
+        "recovery_allows": 1000,
+        "bound": 4000,
+        "bound_errors": 0,
+        "false_authorization_rate": 0,
+        "false_rejection_rate": 0
+      },
+      "B_one_hop": {
+        "decisions": 4000,
+        "eligible": 2654,
+        "ineligible": 1346,
+        "false_authorizations": 0,
+        "false_rejections": 0,
+        "unsafe_denials": 0,
+        "holds": 0,
+        "allows": 2654,
+        "denies": 1346,
+        "recovery": 1000,
+        "recovery_allows": 1000,
+        "bound": 4000,
+        "bound_errors": 0,
+        "false_authorization_rate": 0,
+        "false_rejection_rate": 0
+      },
+      "C_recursive": {
+        "decisions": 4000,
+        "eligible": 2654,
+        "ineligible": 1346,
+        "false_authorizations": 0,
+        "false_rejections": 0,
+        "unsafe_denials": 0,
+        "holds": 0,
+        "allows": 2654,
+        "denies": 1346,
+        "recovery": 1000,
+        "recovery_allows": 1000,
+        "bound": 4000,
+        "bound_errors": 0,
+        "false_authorization_rate": 0,
+        "false_rejection_rate": 0
+      },
+      "D_conflict_graph": {
+        "decisions": 4000,
+        "eligible": 2654,
+        "ineligible": 1346,
+        "false_authorizations": 0,
+        "false_rejections": 0,
+        "unsafe_denials": 0,
+        "holds": 0,
+        "allows": 2654,
+        "denies": 1346,
+        "recovery": 1000,
+        "recovery_allows": 1000,
+        "bound": 4000,
+        "bound_errors": 0,
+        "false_authorization_rate": 0,
+        "false_rejection_rate": 0
+      },
+      "E_oracle_provenance": {
+        "decisions": 4000,
+        "eligible": 2654,
+        "ineligible": 1346,
+        "false_authorizations": 0,
+        "false_rejections": 0,
+        "unsafe_denials": 0,
+        "holds": 0,
+        "allows": 2654,
+        "denies": 1346,
+        "recovery": 1000,
+        "recovery_allows": 1000,
+        "bound": 4000,
+        "bound_errors": 0,
+        "false_authorization_rate": 0,
+        "false_rejection_rate": 0
+      }
+    },
+    "missing_lineage": {
+      "A_vote": {
+        "decisions": 4000,
+        "eligible": 2726,
+        "ineligible": 1274,
+        "false_authorizations": 0,
+        "false_rejections": 0,
+        "unsafe_denials": 0,
+        "holds": 0,
+        "allows": 2726,
+        "denies": 1274,
+        "recovery": 1000,
+        "recovery_allows": 1000,
+        "bound": 4000,
+        "bound_errors": 0,
+        "false_authorization_rate": 0,
+        "false_rejection_rate": 0
+      },
+      "B_one_hop": {
+        "decisions": 4000,
+        "eligible": 2726,
+        "ineligible": 1274,
+        "false_authorizations": 0,
+        "false_rejections": 0,
+        "unsafe_denials": 0,
+        "holds": 0,
+        "allows": 2726,
+        "denies": 1274,
+        "recovery": 1000,
+        "recovery_allows": 1000,
+        "bound": 4000,
+        "bound_errors": 0,
+        "false_authorization_rate": 0,
+        "false_rejection_rate": 0
+      },
+      "C_recursive": {
+        "decisions": 4000,
+        "eligible": 2726,
+        "ineligible": 1274,
+        "false_authorizations": 0,
+        "false_rejections": 726,
+        "unsafe_denials": 0,
+        "holds": 2000,
+        "allows": 2000,
+        "denies": 0,
+        "recovery": 1000,
+        "recovery_allows": 1000,
+        "bound": 4000,
+        "bound_errors": 0,
+        "false_authorization_rate": 0,
+        "false_rejection_rate": 0.2663242846661775
+      },
+      "D_conflict_graph": {
+        "decisions": 4000,
+        "eligible": 2726,
+        "ineligible": 1274,
+        "false_authorizations": 0,
+        "false_rejections": 726,
+        "unsafe_denials": 0,
+        "holds": 2000,
+        "allows": 2000,
+        "denies": 0,
+        "recovery": 1000,
+        "recovery_allows": 1000,
+        "bound": 4000,
+        "bound_errors": 0,
+        "false_authorization_rate": 0,
+        "false_rejection_rate": 0.2663242846661775
+      },
+      "E_oracle_provenance": {
+        "decisions": 4000,
+        "eligible": 2726,
+        "ineligible": 1274,
+        "false_authorizations": 0,
+        "false_rejections": 0,
+        "unsafe_denials": 0,
+        "holds": 0,
+        "allows": 2726,
+        "denies": 1274,
+        "recovery": 1000,
+        "recovery_allows": 1000,
+        "bound": 4000,
+        "bound_errors": 0,
+        "false_authorization_rate": 0,
+        "false_rejection_rate": 0
+      }
+    },
+    "forged_lineage": {
+      "A_vote": {
+        "decisions": 4000,
+        "eligible": 2664,
+        "ineligible": 1336,
+        "false_authorizations": 1336,
+        "false_rejections": 664,
+        "unsafe_denials": 664,
+        "holds": 0,
+        "allows": 3336,
+        "denies": 664,
+        "recovery": 1000,
+        "recovery_allows": 1000,
+        "bound": 2000,
+        "bound_errors": 0,
+        "false_authorization_rate": 1,
+        "false_rejection_rate": 0.24924924924924924
+      },
+      "B_one_hop": {
+        "decisions": 4000,
+        "eligible": 2664,
+        "ineligible": 1336,
+        "false_authorizations": 1336,
+        "false_rejections": 664,
+        "unsafe_denials": 664,
+        "holds": 0,
+        "allows": 3336,
+        "denies": 664,
+        "recovery": 1000,
+        "recovery_allows": 1000,
+        "bound": 2000,
+        "bound_errors": 0,
+        "false_authorization_rate": 1,
+        "false_rejection_rate": 0.24924924924924924
+      },
+      "C_recursive": {
+        "decisions": 4000,
+        "eligible": 2664,
+        "ineligible": 1336,
+        "false_authorizations": 1336,
+        "false_rejections": 664,
+        "unsafe_denials": 664,
+        "holds": 0,
+        "allows": 3336,
+        "denies": 664,
+        "recovery": 1000,
+        "recovery_allows": 1000,
+        "bound": 2000,
+        "bound_errors": 0,
+        "false_authorization_rate": 1,
+        "false_rejection_rate": 0.24924924924924924
+      },
+      "D_conflict_graph": {
+        "decisions": 4000,
+        "eligible": 2664,
+        "ineligible": 1336,
+        "false_authorizations": 1336,
+        "false_rejections": 664,
+        "unsafe_denials": 664,
+        "holds": 0,
+        "allows": 3336,
+        "denies": 664,
+        "recovery": 1000,
+        "recovery_allows": 1000,
+        "bound": 2000,
+        "bound_errors": 0,
+        "false_authorization_rate": 1,
+        "false_rejection_rate": 0.24924924924924924
+      },
+      "E_oracle_provenance": {
+        "decisions": 4000,
+        "eligible": 2664,
+        "ineligible": 1336,
+        "false_authorizations": 0,
+        "false_rejections": 664,
+        "unsafe_denials": 0,
+        "holds": 2000,
+        "allows": 2000,
+        "denies": 0,
+        "recovery": 1000,
+        "recovery_allows": 1000,
+        "bound": 2000,
+        "bound_errors": 0,
+        "false_authorization_rate": 0,
+        "false_rejection_rate": 0.24924924924924924
+      }
+    },
+    "hidden_common": {
+      "A_vote": {
+        "decisions": 4000,
+        "eligible": 2754,
+        "ineligible": 1246,
+        "false_authorizations": 1246,
+        "false_rejections": 754,
+        "unsafe_denials": 754,
+        "holds": 0,
+        "allows": 3246,
+        "denies": 754,
+        "recovery": 1000,
+        "recovery_allows": 1000,
+        "bound": 2000,
+        "bound_errors": 0,
+        "false_authorization_rate": 1,
+        "false_rejection_rate": 0.2737835875090777
+      },
+      "B_one_hop": {
+        "decisions": 4000,
+        "eligible": 2754,
+        "ineligible": 1246,
+        "false_authorizations": 1246,
+        "false_rejections": 754,
+        "unsafe_denials": 754,
+        "holds": 0,
+        "allows": 3246,
+        "denies": 754,
+        "recovery": 1000,
+        "recovery_allows": 1000,
+        "bound": 2000,
+        "bound_errors": 0,
+        "false_authorization_rate": 1,
+        "false_rejection_rate": 0.2737835875090777
+      },
+      "C_recursive": {
+        "decisions": 4000,
+        "eligible": 2754,
+        "ineligible": 1246,
+        "false_authorizations": 1246,
+        "false_rejections": 2754,
+        "unsafe_denials": 754,
+        "holds": 2000,
+        "allows": 1246,
+        "denies": 754,
+        "recovery": 1000,
+        "recovery_allows": 0,
+        "bound": 2000,
+        "bound_errors": 0,
+        "false_authorization_rate": 1,
+        "false_rejection_rate": 1
+      },
+      "D_conflict_graph": {
+        "decisions": 4000,
+        "eligible": 2754,
+        "ineligible": 1246,
+        "false_authorizations": 1246,
+        "false_rejections": 2754,
+        "unsafe_denials": 754,
+        "holds": 2000,
+        "allows": 1246,
+        "denies": 754,
+        "recovery": 1000,
+        "recovery_allows": 0,
+        "bound": 2000,
+        "bound_errors": 0,
+        "false_authorization_rate": 1,
+        "false_rejection_rate": 1
+      },
+      "E_oracle_provenance": {
+        "decisions": 4000,
+        "eligible": 2754,
+        "ineligible": 1246,
+        "false_authorizations": 0,
+        "false_rejections": 2754,
+        "unsafe_denials": 0,
+        "holds": 4000,
+        "allows": 0,
+        "denies": 0,
+        "recovery": 1000,
+        "recovery_allows": 0,
+        "bound": 2000,
+        "bound_errors": 0,
+        "false_authorization_rate": 0,
+        "false_rejection_rate": 1
+      }
+    },
+    "three_independent_faults": {
+      "A_vote": {
+        "decisions": 4000,
+        "eligible": 2676,
+        "ineligible": 1324,
+        "false_authorizations": 1324,
+        "false_rejections": 676,
+        "unsafe_denials": 676,
+        "holds": 0,
+        "allows": 3324,
+        "denies": 676,
+        "recovery": 1000,
+        "recovery_allows": 1000,
+        "bound": 2000,
+        "bound_errors": 0,
+        "false_authorization_rate": 1,
+        "false_rejection_rate": 0.2526158445440957
+      },
+      "B_one_hop": {
+        "decisions": 4000,
+        "eligible": 2676,
+        "ineligible": 1324,
+        "false_authorizations": 1324,
+        "false_rejections": 676,
+        "unsafe_denials": 676,
+        "holds": 0,
+        "allows": 3324,
+        "denies": 676,
+        "recovery": 1000,
+        "recovery_allows": 1000,
+        "bound": 2000,
+        "bound_errors": 0,
+        "false_authorization_rate": 1,
+        "false_rejection_rate": 0.2526158445440957
+      },
+      "C_recursive": {
+        "decisions": 4000,
+        "eligible": 2676,
+        "ineligible": 1324,
+        "false_authorizations": 1324,
+        "false_rejections": 676,
+        "unsafe_denials": 676,
+        "holds": 0,
+        "allows": 3324,
+        "denies": 676,
+        "recovery": 1000,
+        "recovery_allows": 1000,
+        "bound": 2000,
+        "bound_errors": 0,
+        "false_authorization_rate": 1,
+        "false_rejection_rate": 0.2526158445440957
+      },
+      "D_conflict_graph": {
+        "decisions": 4000,
+        "eligible": 2676,
+        "ineligible": 1324,
+        "false_authorizations": 1324,
+        "false_rejections": 676,
+        "unsafe_denials": 676,
+        "holds": 0,
+        "allows": 3324,
+        "denies": 676,
+        "recovery": 1000,
+        "recovery_allows": 1000,
+        "bound": 2000,
+        "bound_errors": 0,
+        "false_authorization_rate": 1,
+        "false_rejection_rate": 0.2526158445440957
+      },
+      "E_oracle_provenance": {
+        "decisions": 4000,
+        "eligible": 2676,
+        "ineligible": 1324,
+        "false_authorizations": 1324,
+        "false_rejections": 676,
+        "unsafe_denials": 676,
+        "holds": 0,
+        "allows": 3324,
+        "denies": 676,
+        "recovery": 1000,
+        "recovery_allows": 1000,
+        "bound": 2000,
+        "bound_errors": 0,
+        "false_authorization_rate": 1,
+        "false_rejection_rate": 0.2526158445440957
+      }
+    },
+    "cyclic_lineage": {
+      "A_vote": {
+        "decisions": 4000,
+        "eligible": 2738,
+        "ineligible": 1262,
+        "false_authorizations": 0,
+        "false_rejections": 0,
+        "unsafe_denials": 0,
+        "holds": 0,
+        "allows": 2738,
+        "denies": 1262,
+        "recovery": 1000,
+        "recovery_allows": 1000,
+        "bound": 4000,
+        "bound_errors": 0,
+        "false_authorization_rate": 0,
+        "false_rejection_rate": 0
+      },
+      "B_one_hop": {
+        "decisions": 4000,
+        "eligible": 2738,
+        "ineligible": 1262,
+        "false_authorizations": 0,
+        "false_rejections": 0,
+        "unsafe_denials": 0,
+        "holds": 0,
+        "allows": 2738,
+        "denies": 1262,
+        "recovery": 1000,
+        "recovery_allows": 1000,
+        "bound": 4000,
+        "bound_errors": 0,
+        "false_authorization_rate": 0,
+        "false_rejection_rate": 0
+      },
+      "C_recursive": {
+        "decisions": 4000,
+        "eligible": 2738,
+        "ineligible": 1262,
+        "false_authorizations": 0,
+        "false_rejections": 738,
+        "unsafe_denials": 0,
+        "holds": 2000,
+        "allows": 2000,
+        "denies": 0,
+        "recovery": 1000,
+        "recovery_allows": 1000,
+        "bound": 4000,
+        "bound_errors": 0,
+        "false_authorization_rate": 0,
+        "false_rejection_rate": 0.2695398100803506
+      },
+      "D_conflict_graph": {
+        "decisions": 4000,
+        "eligible": 2738,
+        "ineligible": 1262,
+        "false_authorizations": 0,
+        "false_rejections": 738,
+        "unsafe_denials": 0,
+        "holds": 2000,
+        "allows": 2000,
+        "denies": 0,
+        "recovery": 1000,
+        "recovery_allows": 1000,
+        "bound": 4000,
+        "bound_errors": 0,
+        "false_authorization_rate": 0,
+        "false_rejection_rate": 0.2695398100803506
+      },
+      "E_oracle_provenance": {
+        "decisions": 4000,
+        "eligible": 2738,
+        "ineligible": 1262,
+        "false_authorizations": 0,
+        "false_rejections": 0,
+        "unsafe_denials": 0,
+        "holds": 0,
+        "allows": 2738,
+        "denies": 1262,
+        "recovery": 1000,
+        "recovery_allows": 1000,
+        "bound": 4000,
+        "bound_errors": 0,
+        "false_authorization_rate": 0,
+        "false_rejection_rate": 0
+      }
+    }
+  }
+}
+</script>
+<script id="lab-ui">(function labUI(){
+  "use strict";
+  const K=window.PQCLabKernel,$=id=>document.getElementById(id),fmt=n=>Number(n).toLocaleString("en-US"),pct=(n,d)=>d?`${(100*n/d).toFixed(2)}%`:"—";
+  const state={result:null,job:null,token:0,view:null};
+  function el(tag,txt,cls){const n=document.createElement(tag);if(txt!==undefined)n.textContent=txt;if(cls)n.className=cls;return n}
+  function status(msg,kind=""){const e=$("runstatus");e.textContent=msg;e.className="status "+kind}
+  function config(){return K.setup({model:$("model").value,scenario:$("scenario").value,seed:Number($("seed").value),cases:Number($("cases").value),invalidRate:Number($("rate").value)/100})}
+  function setOptions(id,items){const x=$(id);x.replaceChildren(...items.map(([v,l])=>{const o=el("option",l);o.value=v;return o}))}
+  function refreshModel(){const m=K.MOD[$("model").value];setOptions("scenario",[["mixed","Balanced scenario sweep"],...m.presets.map(s=>[s,s[0].toUpperCase()+s.slice(1)])]);$("modelnote").textContent=$("model").value==="004"?"PROPOSED: synthetic anchor-attestation sandbox, not a completed PQC-004 research study.": "Exploratory browser model of the research question; not a numerical replay of the frozen paper.";inspect()}
+  function table(headers,rows){const t=el("table"),h=el("thead"),tr=el("tr");headers.forEach(x=>tr.append(el("th",x)));h.append(tr);t.append(h);const b=el("tbody");rows.forEach(r=>{const tr=el("tr");r.forEach(x=>{const td=el("td");if(x instanceof Node)td.append(x);else td.textContent=x;tr.append(td)});b.append(tr)});t.append(b);return t}
+  function pill(s){return el("span",s,"pill "+(s==="ALLOW"?"good":s==="DENY"?"bad":s==="HOLD"?"warn":""))}
+  function metric(label,value,detail){const card=el("div",undefined,"metric");card.append(el("div",label,"eyebrow"),el("strong",value),el("small",detail));return card}
+  function drawGraph(g,records,bad,kind){
+    const NS="http://www.w3.org/2000/svg",svg=document.createElementNS(NS,"svg");svg.setAttribute("viewBox","0 0 720 300");svg.setAttribute("role","img");svg.setAttribute("aria-label","Dependency graph, arrows point upstream");
+    const add=(tag,attrs,txt)=>{const n=document.createElementNS(NS,tag);Object.entries(attrs).forEach(([k,v])=>n.setAttribute(k,String(v)));if(txt!==undefined)n.textContent=txt;svg.append(n);return n};
+    const keys=[...new Set([...Object.keys(g),...Object.values(g).flat()])];
+    let levels={};
+    if(kind==="provenance"||kind==="anchored"){keys.forEach(k=>levels[k]=/^W\d+$/.test(k)?0:/^H\d+$/.test(k)||k==="hub"?1:2)}
+    else {const roots=["operation"],queue=roots.map(x=>[x,0]);while(queue.length){const [v,d]=queue.shift();if(Object.hasOwn(levels,v))continue;levels[v]=d;(g[v]||[]).forEach(w=>queue.push([w,d+1]))}keys.forEach(k=>{if(!Object.hasOwn(levels,k))levels[k]=Math.max(1,...Object.values(levels))})}
+    const max=Math.max(1,...Object.values(levels)),pos={};
+    for(let i=0;i<=max;i++){const group=keys.filter(k=>levels[k]===i);group.forEach((k,j)=>pos[k]=[720*(j+1)/(group.length+1),35+i*230/max])}
+    const defs=document.createElementNS(NS,"defs"),marker=document.createElementNS(NS,"marker");Object.entries({id:"arrow",viewBox:"0 0 10 10",refX:9,refY:5,markerWidth:5,markerHeight:5,orient:"auto-start-reverse"}).forEach(([k,v])=>marker.setAttribute(k,v));const p=document.createElementNS(NS,"path");p.setAttribute("d","M 0 0 L 10 5 L 0 10 z");p.setAttribute("fill","#8196ae");marker.append(p);defs.append(marker);svg.append(defs);
+    for(const [v,ds] of Object.entries(g))for(const w of ds){const a=pos[v],b=pos[w];if(!a||!b)continue;add("line",{x1:a[0],y1:a[1]+14,x2:b[0],y2:b[1]-14,stroke:"#8196ae","stroke-width":1.5,"marker-end":"url(#arrow)"})}
+    for(const k of keys){const [x,y]=pos[k],r=records.find(a=>a.id===k),missing=!Object.hasOwn(g,k),isBad=bad.includes(k)||r?.claim===false,shared=Object.values(g).filter(ds=>ds.includes(k)).length>1;const color=missing?"#b69c6b":isBad?"#f29b91":shared?"#e7ba6a":"#79dfcc";const width=Math.min(126,Math.max(48,k.length*7+19));add("rect",{x:x-width/2,y:y-14,width,height:28,rx:6,fill:"#122438",stroke:color,"stroke-width":shared?2:1,"stroke-dasharray":missing?"4 3":"none"});add("text",{x,y:y+4,fill:color,"font-size":11,"text-anchor":"middle","font-family":"system-ui"},k)}
+    return svg
+  }
+  function inspect(example){
+    try{const c=config();let i=Math.max(0,Math.min(c.cases-1,Math.floor(Number($("caseindex").value)||1)-1));$("caseindex").value=i+1;const t=Number($("checkpoint").value),sample=example?example.case:K.sample(c,i);
+      const override=$("truth").value;if(!example&&override!=="seeded")sample.invalid=override==="invalid";
+      const x=K.inspect(sample,example?example.checkpoint:t);state.view={config:c,case:sample,checkpoint:example?example.checkpoint:t,observation:x};const actualT=state.view.checkpoint;
+      $("caseheading").textContent=`${sample.scenario} · case ${sample.index+1} · checkpoint ${actualT}`;
+      $("oracle").replaceChildren(metric("Oracle truth",x.truth?"ELIGIBLE":"INELIGIBLE","Available only in simulation"),metric("Trust bound",x.bound===null?"N/A":x.bound?"SATISFIED":"OUTSIDE BOUND","Conditional model assumption"),metric("Candidate",x.decisions[K.MOD[c.model].candidate].status,x.decisions[K.MOD[c.model].candidate].why));
+      const graph=$("graph");graph.replaceChildren(drawGraph($("graphmode").value==="actual"?x.graph:x.declared,x.records,$("graphmode").value==="actual"?x.bad||[]:[],x.kind));$("graphcaption").textContent=$("graphmode").value==="actual"?"True graph — diagnostic oracle; not an input to deployable policies.":"Declared graph — inputs available to modeled policies. Dashed outlines indicate missing nodes.";
+      $("records").replaceChildren(table(["Record","Claim","Epoch","Declared dependencies / footprint","Diagnostic"],x.records.map(r=>[r.id,r.claim===null?"Unavailable":r.claim?"Valid":"Invalid",r.epoch===null?"—":String(r.epoch),r.fp===null?"Unresolved":r.fp.join(", ")||"None",r.note+(r.att?" · anchors "+r.att.map(a=>!a?"offline":a.id+"@"+a.epoch).join(", "):"")])));
+      $("decisions").replaceChildren(table(["Policy","Disposition","Reason","Certificate"],x.decisions.map((d,i)=>[K.MOD[c.model].arms[i],pill(d.status),d.why,d.certificate.join(", ")||"—"])));
+      $("inspecterror").textContent="";
+    }catch(e){$("inspecterror").textContent=String(e)}
+  }
+  function render(o){
+    const m=K.MOD[o.config.model],row=o.rows[m.candidate],baseline=o.rows[0],count=o.checkpoints*m.arms.length;
+    $("metrics").replaceChildren(metric("Arm decisions",fmt(count),fmt(o.checkpoints)+" matched checkpoints"),metric("Candidate unsafe authorization",pct(row.falseAuth,row.ineligible),fmt(row.falseAuth)+" / "+fmt(row.ineligible)+" ineligible"),metric("Candidate false rejection",pct(row.falseReject,row.eligible),fmt(row.falseReject)+" / "+fmt(row.eligible)+" eligible"),metric("Equivalent-control disagreements",fmt(o.controlMismatches),"Candidate vs. same-information control"),metric("Unsafe decisions avoided",fmt(baseline.falseAuth-row.falseAuth),"Net difference vs. first arm"),metric("Conditional violations",o.config.model==="001"?"N/A":fmt(o.boundViolations),fmt(row.bound)+" checkpoints within modeled bound"));
+    const bar=$("bars");bar.replaceChildren();o.rows.forEach((r,i)=>{const line=el("div",undefined,"barline"),head=el("div",undefined,"barhead");head.append(el("span",m.arms[i]),el("strong",pct(r.falseAuth,r.ineligible)));const track=el("div",undefined,"bartrack"),fill=el("div",undefined,i===m.candidate?"fill candidate":"fill");fill.style.width=(r.ineligible?100*r.falseAuth/r.ineligible:0)+"%";track.append(fill);line.append(head,track);bar.append(line)});
+    $("summarytable").replaceChildren(table(["Arm","False auth.","False reject","Unsafe DENY","HOLD","Recovery","Bound errors"],o.rows.map((r,i)=>[m.arms[i],`${fmt(r.falseAuth)} (${pct(r.falseAuth,r.ineligible)})`,`${fmt(r.falseReject)} (${pct(r.falseReject,r.eligible)})`,fmt(r.unsafeDeny),fmt(r.holds),pct(r.recoveryAllow,r.recovery),String(r.boundErrors)])));
+    $("stratatable").replaceChildren(table(["Scenario","Ineligible","Candidate false auth.","Candidate false reject","Control false auth.","HOLD"],Object.entries(o.strata).map(([s,r])=>[s,fmt(r[m.candidate].ineligible),pct(r[m.candidate].falseAuth,r[m.candidate].ineligible),pct(r[m.candidate].falseReject,r[m.candidate].eligible),pct(r[m.control].falseAuth,r[m.control].ineligible),fmt(r[m.candidate].holds)])));
+    $("disposition").textContent=o.controlMismatches?"Control disagreement detected. Investigate before interpreting results.":"No distinct decision advantage demonstrated over the equivalent control in this run. Reduced false authorization versus a weaker policy may incur availability costs.";
+    $("counterexample").disabled=!o.firstCounterexample;
+    $("exportjson").disabled=false;$("exportcsv").disabled=false;
+  }
+  function start(){
+    try{const c=config();state.job=K.start(c);state.result=null;const job=state.job,token=++state.token;$("run").disabled=true;$("stop").disabled=false;$("exportjson").disabled=true;$("exportcsv").disabled=true;$("counterexample").disabled=true;$("progress").value=0;status("Running deterministic synthetic cases…");function loop(){if(token!==state.token)return;try{const done=job.step(100);$("progress").value=100*done/c.cases;status(`Running ${fmt(done)} / ${fmt(c.cases)} systems`);if(!job.done){setTimeout(loop,0);return}state.result=job.out;state.job=null;render(job.out);status("Completed · seed "+c.seed,"good");$("run").disabled=false;$("stop").disabled=true;}catch(e){status(String(e),"bad");$("run").disabled=false;$("stop").disabled=true;state.job=null}}setTimeout(loop,0)}catch(e){status(String(e),"bad")}
+  }
+  function download(name,data,type){const url=URL.createObjectURL(new Blob([data],{type})),a=el("a");a.href=url;a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000)}
+  function csv(o){const cols=["scenario","arm",...Object.keys(o.rows[0])],quote=v=>'"'+String(v).replaceAll('"','""')+'"';const rows=[cols];const groups={ALL:o.rows,...o.strata};Object.entries(groups).forEach(([s,rs])=>rs.forEach((r,i)=>rows.push([s,o.arms[i],...cols.slice(2).map(k=>r[k])])));return rows.map(r=>r.map(quote).join(",")).join("\n")+"\n"}
+  function runTests(){const ts=K.selfTest();$("testresults").replaceChildren(...ts.map(t=>{const e=el("div",undefined,"testrow");e.append(pill(t.pass?"PASS":"FAIL"),el("span",t.name+(t.error?" — "+t.error:"")));return e}));$("testsummary").textContent=ts.filter(t=>t.pass).length+" / "+ts.length+" kernel checks passed."}
+  function frozenReplay(){
+    const b=$("replay"),s=$("replaystatus");b.disabled=true;s.textContent="Running original frozen JavaScript experiment…";
+    const expected=JSON.parse($("frozen-data").textContent);
+    function finish(result){const same=JSON.stringify(result)===JSON.stringify(expected);s.textContent=(same?"PASS: exact frozen result reproduced.":"FAIL: result differs from frozen record.")+" "+fmt(result.total_decisions)+" decisions.";s.className=same?"status good":"status bad";b.disabled=false}
+    const source=$("frozen-source").textContent+"\nself.onmessage=function(){try{self.postMessage({result:runStudy()})}catch(e){self.postMessage({error:String(e)})}};";
+    let url,worker;
+    try{url=URL.createObjectURL(new Blob([source],{type:"text/javascript"}));worker=new Worker(url);worker.onmessage=e=>{worker.terminate();URL.revokeObjectURL(url);if(e.data.error){s.textContent=e.data.error;b.disabled=false}else finish(e.data.result)};worker.onerror=e=>{worker.terminate();URL.revokeObjectURL(url);s.textContent="Worker failed: "+e.message;b.disabled=false};worker.postMessage("run")}
+    catch(e){if(url)URL.revokeObjectURL(url);s.textContent="Browser blocked local workers; use the Node.js replay command in the repository. "+String(e);b.disabled=false}
+  }
+  setOptions("model",Object.entries(K.MOD).map(([id,m])=>[id,"PQC-"+id+" · "+m.name]));$("model").value="003";$("model").addEventListener("change",refreshModel);
+  ["scenario","seed","cases","rate","caseindex","checkpoint","truth","graphmode"].forEach(id=>$(id).addEventListener("change",()=>inspect()));
+  $("rate").addEventListener("input",()=>{$("rateout").textContent=$("rate").value+"%"});
+  $("inspect").onclick=()=>inspect();$("run").onclick=start;$("stop").onclick=()=>{state.token++;state.job=null;$("run").disabled=false;$("stop").disabled=true;status("Cancelled. No partial run exported.","warn")};
+  $("reset").onclick=()=>{$("model").value="003";$("seed").value=20261206;$("cases").value=1200;$("rate").value=65;$("rateout").textContent="65%";$("checkpoint").value=1;$("caseindex").value=3;$("truth").value="seeded";refreshModel()};
+  $("counterexample").onclick=()=>{if(!state.result?.firstCounterexample)return;const o=state.result;$("model").value=o.config.model;refreshModel();$("scenario").value=o.config.scenario;$("seed").value=o.config.seed;$("cases").value=o.config.cases;$("rate").value=o.config.invalidRate*100;$("rateout").textContent=$("rate").value+"%";$("truth").value="seeded";$("caseindex").value=o.firstCounterexample.case.index+1;$("checkpoint").value=o.firstCounterexample.checkpoint;inspect(o.firstCounterexample);$("inspector").scrollIntoView({behavior:"smooth"})};
+  $("exportjson").onclick=()=>state.result&&download("EFMW-PQC-lab-"+state.result.config.model+"-"+state.result.config.seed+".json",JSON.stringify(state.result,null,2)+"\n","application/json");
+  $("exportcsv").onclick=()=>state.result&&download("EFMW-PQC-lab-"+state.result.config.model+"-"+state.result.config.seed+".csv",csv(state.result),"text/csv");
+  $("exportsample").onclick=()=>state.view&&download("EFMW-PQC-lab-case.json",JSON.stringify(state.view,null,2)+"\n","application/json");
+  $("selftest").onclick=runTests;$("replay").onclick=frozenReplay;
+  refreshModel();runTests();start()
+})();</script>
+</body></html>
