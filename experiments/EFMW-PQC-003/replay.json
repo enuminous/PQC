@@ -1,0 +1,4 @@
+{
+  "identical": true,
+  "method": "Two executions of runStudy with the same frozen seed and implementation in the same JS runtime; not external replication."
+}
