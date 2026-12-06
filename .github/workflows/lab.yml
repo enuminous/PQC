@@ -1,0 +1,53 @@
+name: Interactive lab smoke test
+
+on:
+  push:
+    paths:
+      - 'index.html'
+      - '.github/workflows/lab.yml'
+  pull_request:
+    paths:
+      - 'index.html'
+      - '.github/workflows/lab.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  smoke:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Check embedded lab engine and frozen replay
+        run: |
+          node - <<'NODE'
+          const fs = require('node:fs');
+          const vm = require('node:vm');
+          const assert = require('node:assert/strict');
+          const html = fs.readFileSync('index.html', 'utf8');
+          const scripts = [...html.matchAll(/<script id="([^"]+)"[^>]*>([\s\S]*?)<\/script>/g)];
+          const s = Object.fromEntries(scripts.map(m => [m[1], m[2]]));
+          for (const id of ['lab-kernel','lab-ui','frozen-source','frozen-data']) assert.ok(s[id], id);
+          const ctx = {window:{}};
+          vm.createContext(ctx);
+          vm.runInContext(s['lab-kernel'], ctx);
+          const checks = ctx.window.PQCLabKernel.selfTest();
+          for (const check of checks) {
+            console.log(check.pass ? 'PASS' : 'FAIL', check.name);
+            assert.equal(check.pass, true, check.error || check.name);
+          }
+          assert.equal(checks.length, 12);
+          new vm.Script(s['lab-ui']);
+          const frozen = fs.readFileSync('experiments/EFMW-PQC-003/run.cjs','utf8').split('\nif (require.main === module)')[0];
+          assert.equal(s['frozen-source'], frozen);
+          const expected = JSON.parse(fs.readFileSync('experiments/EFMW-PQC-003/results.json','utf8'));
+          assert.deepEqual(JSON.parse(s['frozen-data']), expected);
+          const replay = vm.runInNewContext(s['frozen-source'] + '\nJSON.stringify(runStudy())');
+          assert.deepEqual(JSON.parse(replay), expected);
+          console.log('PASS: original PQC-003 exact replay and HTML script parsing');
+          NODE

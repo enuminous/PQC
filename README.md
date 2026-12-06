@@ -4,6 +4,16 @@
 
 Research on evidence-bounded authorization, cryptographic migration assurance, recursive revocation and the independence of verification evidence. This repository is not a cryptographic implementation, security certification, or replacement for NIST post-quantum standards.
 
+## Interactive laboratory
+
+Open [index.html](index.html) locally in a modern browser, or enable GitHub Pages for this repository from the `main` branch and root directory. The HTML is self-contained; no package installation, backend, external requests, or build step is needed. GitHub's normal file viewer displays the source rather than executing it.
+
+- Four exploratory browser models: revocation, quorum, recursive provenance, and proposed anchored attestation.
+- Adjustable deterministic seeds, system count, scenario, invalid-operation rate, and checkpoint; paired policy comparisons, evidence inspector, and JSON/CSV exports.
+- Twelve executable kernel checks and a separate exact frozen PQC-003 replay using a local web worker.
+- The first two historical experiments are replayable through their original Python runners, not numerically reproduced by the browser analogs.
+- [Historical PQC-003 one-hop baseline correction](experiments/EFMW-PQC-003/ERRATUM-one-hop.md). The frozen artifact is preserved; the new interactive comparison uses actual immediate upstream links.
+
 ## Research registry
 
 | Experiment | Question | Result | Frozen evidence |
