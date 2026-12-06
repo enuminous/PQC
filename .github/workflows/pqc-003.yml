@@ -1,0 +1,44 @@
+name: PQC-003 deterministic replay
+
+on:
+  push:
+    paths:
+      - 'experiments/EFMW-PQC-003/**'
+      - '.github/workflows/pqc-003.yml'
+  pull_request:
+    paths:
+      - 'experiments/EFMW-PQC-003/**'
+      - '.github/workflows/pqc-003.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  replay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Reproduce frozen aggregate record
+        run: |
+          node experiments/EFMW-PQC-003/run.cjs > "$RUNNER_TEMP/pqc-003-replay.json"
+          diff -u experiments/EFMW-PQC-003/results.json "$RUNNER_TEMP/pqc-003-replay.json"
+      - name: Check recorded negative and conditional results
+        run: |
+          node - <<'NODE'
+          const assert = require('node:assert/strict');
+          const r = require('./experiments/EFMW-PQC-003/results.json');
+          assert.equal(r.systems, 12000);
+          assert.equal(r.total_decisions, 240000);
+          assert.equal(r.paired.cd_disagreements, 0);
+          assert.equal(r.totals.C_recursive.bound, 42000);
+          assert.equal(r.totals.C_recursive.bound_errors, 0);
+          assert.equal(r.totals.C_recursive.false_authorizations, 3906);
+          assert.equal(r.finite.unsafe_certificates, 0);
+          assert.equal(r.finite.packing_disagreements, 0);
+          assert.equal(r.counterexamples.hidden_common.decisions.C_recursive, 'ALLOW');
+          NODE
